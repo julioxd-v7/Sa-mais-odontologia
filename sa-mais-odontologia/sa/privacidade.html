@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidade | Sá+ Odontologia</title>
+<meta name="description" content="Como a Sá+ Odontologia trata os dados de pacientes no site, no agendamento e na ficha de saúde, conforme a LGPD.">
+<meta name="theme-color" content="#515151">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prontuario.css">
+<style>
+.wrap{max-width:780px}
+.doc h2{font-size:1.3rem;margin:40px 0 12px}
+.doc p,.doc li{color:#5a5a5a;margin-bottom:12px}
+.doc ul{padding-left:20px}
+.doc strong{color:var(--ink);font-weight:500}
+.atual{font-size:.9rem;color:var(--soft);margin-top:8px}
+.contato-box{margin-top:40px;padding:22px;border-radius:12px;background:var(--sand-2)}
+.contato-box p{margin-bottom:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="nav">
+    <a class="brand" href="index.html" aria-label="Sá+ Odontologia, página inicial"><img src="img/monograma-claro.png" alt="" width="42" height="42"><span>Sá+<small>ODONTOLOGIA</small></span></a>
+    <a href="index.html" style="text-decoration:none;font-size:.95rem">← Voltar ao site</a>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="intro">
+    <h1>Política de privacidade</h1>
+    <p>Como a Sá+ Odontologia trata os seus dados no site, no agendamento e na ficha de saúde, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+    <p class="atual">Atualizada em novembro de 2026.</p>
+  </div>
+
+  <h2>Quem é responsável pelos seus dados</h2>
+  <p>A <strong>Sá+ Odontologia</strong>, <span id="p-end"></span>, é a responsável (controladora) pelos dados pessoais tratados no atendimento aos pacientes.</p>
+
+  <h2>O que o site guarda</h2>
+  <p><strong>Nada.</strong> Este site não tem cadastro nem banco de dados, não usa cookies de rastreamento ou publicidade e não registra as informações que você digita.</p>
+  <ul>
+    <li><strong>Agendamento:</strong> o formulário apenas monta uma mensagem no seu aparelho. Ela só chega à clínica se você tocar em enviar no WhatsApp.</li>
+    <li><strong>Ficha de saúde:</strong> as respostas viram um arquivo no seu aparelho. Ele só chega à clínica se você enviar pelo WhatsApp.</li>
+    <li><strong>Serviços de terceiros:</strong> o site carrega fontes do Google Fonts e um mapa do Google Maps. Ao abrir a página, o Google pode receber dados técnicos de acesso, como o endereço IP, conforme a política de privacidade do Google.</li>
+  </ul>
+
+  <h2>Dados de saúde</h2>
+  <p>As informações da ficha de saúde são <strong>dados pessoais sensíveis</strong>. A Sá+ usa esses dados apenas para o seu atendimento odontológico: avaliar sua saúde com segurança, planejar o tratamento e manter o seu prontuário.</p>
+  <p>O prontuário é guardado pela clínica pelo prazo previsto na legislação e nas normas do Conselho Federal de Odontologia. Os dados não são vendidos nem usados para publicidade.</p>
+
+  <h2>WhatsApp</h2>
+  <p>As conversas com a recepção acontecem pelo WhatsApp, serviço da Meta, que tem política de privacidade própria. Se preferir não enviar a ficha de saúde por lá, você pode responder na clínica no dia da consulta.</p>
+
+  <h2>Fotos e resultados publicados</h2>
+  <p>Fotos de pacientes e de antes e depois só são publicadas com autorização por escrito do paciente ou do responsável legal, que pode ser revogada a qualquer momento.</p>
+
+  <h2>Seus direitos</h2>
+  <p>Você pode, a qualquer momento:</p>
+  <ul>
+    <li>confirmar se a clínica trata seus dados e ter acesso a eles;</li>
+    <li>corrigir dados incompletos, inexatos ou desatualizados;</li>
+    <li>pedir informações sobre com quem seus dados são compartilhados;</li>
+    <li>revogar consentimentos dados, como o uso de imagem;</li>
+    <li>pedir a eliminação de dados, exceto os que a clínica precisa manter por obrigação legal, como o prontuário.</li>
+  </ul>
+
+  <div class="contato-box">
+    <p><strong>Como exercer seus direitos ou tirar dúvidas:</strong> fale com a recepção da Sá+ pelo WhatsApp ou pessoalmente na clínica. <span id="p-dpo"></span></p>
+    <a class="btn" id="p-wa" href="#" target="_blank" rel="noopener">Falar com a recepção</a>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+{
+const SA = window.SA, $ = s => document.querySelector(s);
+$('#p-end').textContent = `${SA.loja}, ${SA.endereco}`;
+$('#p-wa').href = `https://wa.me/${SA.whatsapp}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre os meus dados (privacidade / LGPD).')}`;
+if (SA.encarregado) $('#p-dpo').textContent = `Encarregado pelo tratamento de dados: ${SA.encarregado}.`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sá+ Odontologia | Dentista no Janga, Paulista – PE</title>
+<meta name="description" content="Limpeza, clareamento, ortodontia e implantes para adultos e crianças no Janga, Paulista – PE. Agende pelo WhatsApp (81) 99605-5133.">
+<meta name="theme-color" content="#FFFBF8">
+<!-- Prévia ao compartilhar (WhatsApp, Instagram, Facebook). Ao publicar, troque img/og.jpg pela URL completa (ex.: https://seudominio.com.br/img/og.jpg). -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Sá+ Odontologia">
+<meta property="og:title" content="Sá+ Odontologia | Dentista no Janga, Paulista – PE">
+<meta property="og:description" content="Limpeza, clareamento, ortodontia e implantes para adultos e crianças no Janga. Agende pelo WhatsApp.">
+<meta property="og:image" content="https://samaisodontologia.netlify.app/img/og.jpg">
+<meta property="og:url" content="https://samaisodontologia.netlify.app/">
+<link rel="canonical" href="https://samaisodontologia.netlify.app/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- SEO local: dados da clínica para o Google. Mantenha igual ao config.js. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "Sá+ Odontologia",
+  "description": "Clínica odontológica no Janga, Paulista – PE. Limpeza e prevenção, clareamento supervisionado, ortodontia, implantes, estética dental e atendimento infantil.",
+  "telephone": "+55 81 99605-5133",
+  "image": "https://samaisodontologia.netlify.app/img/og.jpg",
+  "url": "https://samaisodontologia.netlify.app/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Poeta João Neves, 331, Galeria Estela, Loja 04",
+    "addressLocality": "Paulista",
+    "addressRegion": "PE",
+    "postalCode": "53437-490",
+    "addressCountry": "BR"
+  },
+  "areaServed": ["Janga", "Paulista", "Região Metropolitana do Recife"],
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "14:00" }
+  ],
+  "sameAs": ["https://www.instagram.com/sa.maisodonto/"],
+  "employee": [
+    { "@type": "Person", "name": "Beatriz Sá", "jobTitle": "Cirurgiã-dentista" },
+    { "@type": "Person", "name": "Yago Sá", "jobTitle": "Cirurgião-dentista" }
+  ]
+}
+</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/atendimento.webp" imagesrcset="img/atendimento-960.webp 960w, img/atendimento.webp 1672w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Fonte da marca: Prescripto (comercial). Coloque os arquivos licenciados em fonts/ e eles entram automaticamente.
+   Enquanto não houver os arquivos, o site usa Sora (Google Fonts), de desenho parecido. */
+@font-face{font-family:"Prescripto";src:url("fonts/Prescripto-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Prescripto";src:url("fonts/Prescripto-Bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
+:root{--bg:#FFFBF8;--ink:#515151;--soft:#6a6a6a;--line:#e7e0d9;--serif:"Prescripto",Sora,system-ui,sans-serif;--sans:"Prescripto",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(40px,calc(4vw + 20px),69.6px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:300}
+.skip:focus{left:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:6px;font:600 1rem/1 var(--sans);text-decoration:none;border:1.5px solid transparent;transition:background .2s,color .2s}
+.btn-light{background:#E6D8C5;color:#4a4540}
+.btn-light{position:relative;isolation:isolate;transition:color .3s}
+.btn-light::after{content:"";position:absolute;top:0;left:0;width:0;height:100%;z-index:-1;border-radius:inherit;box-shadow:-7px -7px 20px 0 rgba(255,255,255,.6),-4px -4px 5px 0 rgba(255,255,255,.6),7px 7px 20px 0 rgba(0,0,0,.13),4px 4px 5px 0 rgba(0,0,0,.07);transition:all .3s ease}
+.btn-light:hover::after,.btn-light:focus-visible::after{left:auto;right:0;width:100%}
+.btn-light:active{top:2px}
+.btn-dark{position:relative;isolation:isolate}
+.btn-dark::after{content:"";position:absolute;top:0;left:0;width:0;height:100%;z-index:-1;border-radius:inherit;box-shadow:-7px -7px 20px 0 rgba(255,255,255,.6),-4px -4px 5px 0 rgba(255,255,255,.6),7px 7px 20px 0 rgba(0,0,0,.13),4px 4px 5px 0 rgba(0,0,0,.07);transition:all .3s ease}
+.btn-dark:hover{background:var(--ink)}
+.btn-dark:hover::after,.btn-dark:focus-visible::after{left:auto;right:0;width:100%}
+.btn-dark:active{top:2px}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-dark:hover{background:#3e3e3e}
+.btn-line{border-color:currentColor;min-height:44px;padding:0 18px;font-weight:500;font-size:.95rem}
+.link{font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* cabeçalho sobre a foto */
+header{position:absolute;top:0;left:0;right:0;z-index:50;color:var(--bg)}
+header .wrap{max-width:none;padding:0 7%}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:100px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1}
+.brand img{width:58px;height:58px}
+.brand{transition:transform .35s cubic-bezier(.34,1.56,.64,1);transform-origin:left center}
+.brand:hover,.brand:focus-visible{transform:scale(1.1)}
+.brand:active{transform:scale(1.16)}
+.menu a{display:inline-block;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.menu a:hover,.menu a:focus-visible{transform:scale(1.08)}
+.menu a:active{transform:scale(1.16)}
+.nav .btn-line{transition:letter-spacing .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.nav .btn-line:active{transform:scale(1.1)}
+.menu-btn:active{transform:scale(1.15)}
+.brand span{display:flex;flex-direction:column;gap:4px}
+.brand small{font-family:var(--sans);font-size:.7rem;letter-spacing:.22em;font-weight:500}
+.menu{display:flex;gap:clamp(28px,3vw,56px);list-style:none}
+.menu a{text-decoration:none;font-size:.97rem;padding:6px 0;border-bottom:1px solid transparent}
+.menu a{position:relative;border:0!important}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .3s}
+.menu a:hover::after,.menu a:focus-visible::after{transform:scaleX(1)}
+.nav .btn-line{justify-self:end;color:var(--bg)}
+:is(.nav,.fim .info-actions) .btn-line{position:relative;border-color:transparent;border-radius:0;transition:letter-spacing .3s}
+:is(.nav,.fim .info-actions) .btn-line::before,:is(.nav,.fim .info-actions) .btn-line::after{content:"";position:absolute;inset:0;transition:all .3s;pointer-events:none}
+:is(.nav,.fim .info-actions) .btn-line::before{border-top:1px solid rgba(255,251,248,.6);border-bottom:1px solid rgba(255,251,248,.6);opacity:0;transform:scale(.1,1)}
+:is(.nav,.fim .info-actions) .btn-line::after{background:rgba(255,251,248,.12);border:1px solid rgba(255,251,248,.55)}
+:is(.nav,.fim .info-actions) .btn-line:hover,:is(.nav,.fim .info-actions) .btn-line:focus-visible{letter-spacing:1.5px}
+:is(.nav,.fim .info-actions) .btn-line:hover::before,:is(.nav,.fim .info-actions) .btn-line:focus-visible::before{opacity:1;transform:none}
+:is(.nav,.fim .info-actions) .btn-line:hover::after,:is(.nav,.fim .info-actions) .btn-line:focus-visible::after{opacity:0;transform:scale(.1,1)}
+.menu-btn{display:none;justify-self:end;background:none;border:0;width:44px;height:44px;color:inherit;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn{position:relative;transition:transform .4s cubic-bezier(.175,.885,.32,1.275)}
+.menu-btn .hb{position:absolute;left:50%;top:50%;width:24px;height:2px;margin:-1px 0 0 -12px;background:currentColor;border-radius:2px;transition:transform .2s}
+.hb1{transform:translateY(-7px)}.hb3{transform:translateY(7px)}
+.menu-btn[aria-expanded=true]{transform:scale(.85);transition:transform .2s linear}
+.menu-btn[aria-expanded=true] .hb1{transform:rotate(45deg)}
+.menu-btn[aria-expanded=true] .hb2{transform:scale(.1,1)}
+.menu-btn[aria-expanded=true] .hb3{transform:rotate(-45deg)}
+@media (max-width:960px){.menu.open li{animation:mIn .35s cubic-bezier(.175,.885,.32,1.275) both}.menu.open li:nth-child(2){animation-delay:.06s}.menu.open li:nth-child(3){animation-delay:.12s}}
+@keyframes mIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* abertura */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;color:var(--bg);overflow:hidden;background:#cdbba8}
+.hero picture,.hero>img{position:absolute;inset:0}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,34,31,.72) 0%,rgba(38,34,31,.5) 30%,rgba(38,34,31,.12) 52%,transparent 64%),linear-gradient(180deg,rgba(38,34,31,.35),transparent 22%)}
+.hero-text{position:absolute;z-index:2;left:7%;top:50%;transform:translateY(-50%);max-width:680px;padding-top:40px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(52px,6vw,92px);line-height:1;letter-spacing:-.03em;margin-bottom:24px;color:#F5F1EA}
+.hero p{font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.5;max-width:34em;margin-bottom:30px;color:#E5E0D8}
+
+section{padding:clamp(72px,9vw,120px) 0}
+.equipe{background:var(--bg)}
+.eq{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,88px);align-items:center}
+.eq-foto{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:4px;display:block}
+.eq h2{margin-bottom:18px}
+.eq-txt{color:var(--soft);max-width:30em;margin-bottom:30px}
+.eq-lista{list-style:none;border-top:1px solid var(--line)}
+.eq-lista li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.eq-lista strong{font-family:var(--serif);font-weight:600;font-size:1.35rem;line-height:1.1}
+.eq-lista span{color:var(--soft);font-size:.92rem;align-self:center}
+.clar{background:#EFE5D8}
+.clar-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,96px);align-items:center}
+.clar-tag{font-size:.9rem;font-weight:500;margin-bottom:14px}
+.clar h2{margin-bottom:18px;max-width:13em}
+.clar-txt{color:#5f5a55;max-width:32em;margin-bottom:28px}
+.clar-passos{list-style:none;counter-reset:p;margin-bottom:34px;border-top:1px solid rgba(81,81,81,.18)}
+.clar-passos li{counter-increment:p;display:grid;grid-template-columns:2.2em 11em 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(81,81,81,.18);font-size:.96rem}
+.clar-passos li::before{content:counter(p);font-family:var(--serif);font-weight:600;font-size:1.2rem;line-height:1}
+.clar-passos span{color:#5f5a55}
+.clar .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.clar.vis .rv{opacity:1;transform:none}
+.clar-passos li{transition:background .25s,padding .25s}
+.clar-passos li:hover{background:rgba(255,251,248,.55);padding-left:10px;padding-right:10px}
+.clar.pronto .clar-passos li{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,padding .25s,box-shadow .25s;transition-delay:0s;transform-origin:left center;border-radius:8px}
+.clar.pronto .clar-passos li:hover{transform:scale(1.04);box-shadow:0 8px 22px rgba(81,81,81,.12)}
+.clar-passos li::before{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.clar-passos li:hover::before{transform:scale(1.25)}
+.clar-foto{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s;}
+.clar:not(.vis) .clar-foto{opacity:0;transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.clar .rv,.clar:not(.vis) .clar-foto{opacity:1;transform:none}}
+.clar-foto{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:40% 40%;border-radius:4px}
+.res{background:var(--bg);border-top:1px solid var(--line)}
+.res h2{margin-bottom:44px;max-width:14em}
+.res-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:stretch}
+.res-grid figure{margin:0;display:flex;flex-direction:column}
+.res-grid img{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:4px;aspect-ratio:4/5}
+.res-grid figure+figure img{aspect-ratio:auto}
+.res-grid figcaption{margin-top:12px;font-size:.92rem;color:var(--soft)}
+.res-nota{margin-top:22px;font-size:.85rem;color:var(--soft)}
+
+/* tratamentos */
+.trat h2{margin-bottom:56px;max-width:14em}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.grid4>div{padding:34px 28px 8px 0;display:flex;flex-direction:column;gap:12px}
+.grid4>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.grid4 svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.grid4 h3{font:500 1.15rem/1.3 var(--sans)}
+.grid4 p{color:var(--soft);font-size:.97rem;flex:1}
+.grid4 a{margin-top:10px;font-size:.95rem}
+
+/* clínica */
+.clinica{background:var(--ink);color:var(--bg)}
+.clinica{padding:48px 0}
+.clinica h2{margin-bottom:22px}
+.clinica .gal{grid-template-columns:repeat(4,minmax(0,180px));gap:12px}
+.clinica .gal .foto{aspect-ratio:1}
+.clinica .gal figcaption{margin-top:6px;font-size:.8rem}
+.clinica .depo{margin-top:28px;padding-top:20px}
+.clinica .depo blockquote{font-size:1.05rem;margin-bottom:6px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gal figure{margin:0}
+.gal .ph,.gal .foto{aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#5e5e5e}
+.gal .foto img{width:100%;height:100%;object-fit:cover}
+.gal .ph{display:flex;align-items:flex-end;padding:16px;background:linear-gradient(160deg,#6a6560,#5a5651);font-size:.85rem;color:rgba(255,251,248,.8)}
+.gal figcaption{margin-top:12px;font-size:.92rem;color:rgba(255,251,248,.75)}
+.depo{margin-top:72px;padding-top:44px;border-top:1px solid rgba(255,251,248,.18);max-width:760px}
+.depo blockquote{font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.45;margin-bottom:14px}
+.depo cite{font-style:normal;font-size:.92rem;color:rgba(255,251,248,.7)}
+
+/* contato */
+.contato{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px);align-items:start}
+.contato h2{margin-bottom:18px}
+.contato .intro p{color:var(--soft);max-width:26em;margin-bottom:32px}
+.info{border-top:1px solid var(--line)}
+.info>div{display:grid;grid-template-columns:8.5em 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.info dt{font-size:.88rem;color:var(--soft);padding-top:2px}
+.loja{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.95rem}
+.info-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.info-actions .btn-line{color:var(--ink)}
+.info-actions .btn-line:hover{background:#f3ede7}
+
+.fim{background:#3a3a3a;color:var(--bg);padding:clamp(56px,7vw,88px) 0 48px}
+.fim .contato{grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,5vw,72px)}
+.fachada{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:38% 55%;border-radius:4px}
+.fim h2{margin-bottom:12px}
+.fim .sub{color:rgba(255,251,248,.7);margin-bottom:26px}
+.fim .info{list-style:none;border:0;display:grid;gap:10px;font-size:.98rem;color:rgba(255,251,248,.9)}
+.fim .loja{background:#E6D8C5;color:#3a3a3a;margin:0;padding:3px 10px;font-size:.88rem}
+.fim .info-actions{margin-top:30px}
+.fim .info-actions .btn-line{color:var(--bg);min-height:52px}
+.fim .info-actions .btn-line:hover{background:transparent}
+
+/* selo aberto agora */
+.status{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:6px 14px 6px 12px;border-radius:999px;background:rgba(38,34,31,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:.85rem;color:#F5F1EA;border:1px solid rgba(255,251,248,.18)}
+.status i{width:8px;height:8px;border-radius:50%;background:#9a948e;flex:none}
+.status.aberto i{background:#E6D8C5;box-shadow:0 0 0 0 rgba(230,216,197,.7);animation:pulso 2.2s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(230,216,197,.6)}70%{box-shadow:0 0 0 8px rgba(230,216,197,0)}100%{box-shadow:0 0 0 0 rgba(230,216,197,0)}}
+.fim .status{background:rgba(255,251,248,.06);margin:0 0 6px}
+
+/* primeira consulta */
+.primeira{background:var(--bg);border-top:1px solid var(--line)}
+.primeira h2{margin-bottom:12px;max-width:16em}
+.primeira .lead{color:var(--soft);max-width:36em;margin-bottom:44px}
+.passos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:ps;border-top:1px solid var(--line)}
+.passos li{counter-increment:ps;padding:26px 24px 8px 0;display:flex;flex-direction:column;gap:8px}
+.passos li+li{padding-left:24px;border-left:1px solid var(--line)}
+.passos li::before{content:counter(ps,decimal-leading-zero);font-size:.85rem;font-weight:500;color:var(--soft);letter-spacing:.04em}
+.passos h3{font-size:1.12rem;font-weight:600;letter-spacing:-.01em}
+.passos p{color:var(--soft);font-size:.96rem}
+.passos a{font-size:.94rem;margin-top:4px}
+
+/* perguntas frequentes */
+.faq{background:var(--bg)}
+.faq-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
+.faq h2{margin-bottom:14px}
+.faq-lado p{color:var(--soft);max-width:22em;margin-bottom:24px}
+.faq-lista{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font-weight:500;font-size:1.05rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.faq summary:hover{color:#2f2f2f}
+.faq .resp{padding:0 0 22px;color:var(--soft);max-width:40em}
+.faq .resp a{color:var(--ink)}
+
+/* mapa */
+.mapa{position:relative;margin-top:clamp(40px,5vw,64px);height:280px;border-radius:6px;overflow:hidden;background:#4a4a4a}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.85) contrast(.95) brightness(.95)}
+.mapa .mapa-sem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,251,248,.6);font-size:.92rem;padding:20px;text-align:center}
+.mapa .mapa-link{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;background:#3a3a3a;color:var(--bg);text-decoration:none;font-size:.92rem;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mapa .mapa-link:hover{background:#2f2f2f}
+
+/* rodapé completo */
+footer{background:#3a3a3a;color:rgba(255,251,248,.68);padding:0 0 28px;font-size:.9rem}
+.rod{border-top:1px solid rgba(255,251,248,.12);padding-top:40px;display:grid;grid-template-columns:1.3fr 1fr 1.3fr 1fr;gap:32px}
+.rod h3{font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,251,248,.5);margin-bottom:14px}
+.rod ul{list-style:none;display:grid;gap:8px}
+.rod a{text-decoration:none}
+.rod a:hover{color:var(--bg);text-decoration:underline;text-underline-offset:4px}
+.rod-marca{display:flex;align-items:center;gap:12px;color:var(--bg);font-weight:600;font-size:1.3rem;margin-bottom:12px}
+.rod-marca img{width:36px;height:36px}
+.rod-frase{max-width:18em;line-height:1.5}
+.rod-base{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,251,248,.08);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:.82rem;color:rgba(255,251,248,.5)}
+.rod-base a{color:rgba(255,251,248,.7)}
+
+/* botão flutuante do WhatsApp */
+.wa-flut{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:80;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.22);transform:translateY(120%) scale(.8);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .25s,background .2s}
+.wa-flut.show{transform:none;opacity:1;pointer-events:auto}
+.wa-flut:hover{background:#3a3a3a;transform:scale(1.06)}
+.wa-flut svg{width:28px;height:28px}
+.wa-flut span{position:absolute;right:68px;white-space:nowrap;background:#3a3a3a;color:var(--bg);font-size:.85rem;padding:8px 12px;border-radius:8px;opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.wa-flut:hover span,.wa-flut:focus-visible span{opacity:1;transform:none}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:200;background:#FFFBF8;display:flex;align-items:center;justify-content:center;transition:opacity .55s ease,visibility .6s}
+#intro img{width:112px;height:112px}
+#intro.out{opacity:0;visibility:hidden}
+.noIntro #intro{display:none}
+
+@media (max-width:960px){
+  .menu{display:none;position:absolute;top:72px;right:max(5vw,20px);left:auto;flex-direction:column;align-items:flex-end;gap:8px;background:none;padding:0}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:10px 18px;border:1px solid rgba(255,251,248,.35)!important;border-radius:999px;background:rgba(58,58,58,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.92rem}
+  .menu a::after{display:none}
+  .menu a:active{background:rgba(58,58,58,.9)}
+  .nav{grid-template-columns:1fr auto;height:76px}
+  .brand{font-size:1.75rem;gap:10px}.brand img{width:46px;height:46px}.brand small{font-size:.6rem}
+  .nav .btn-line{display:none}
+  .menu-btn{display:inline-flex}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid4>div:nth-child(3){padding-left:0;border-left:0}
+  .grid4>div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:700px){
+  header{position:absolute}
+  .hero{height:100vh;height:100svh;min-height:560px;max-height:none}
+  .hero::after{background:linear-gradient(180deg,rgba(38,34,31,.5) 0%,transparent 22%,transparent 38%,rgba(38,34,31,.55) 58%,rgba(38,34,31,.88) 100%)}
+  .hero img{object-position:78% 50%}
+  .hero-text{top:auto;bottom:0;left:0;right:0;transform:none;padding:0 max(5vw,20px) 36px;max-width:none}
+  .hero h1{font-size:clamp(38px,11vw,50px);letter-spacing:-.03em;margin-bottom:14px}
+  .hero p{font-size:15px;margin-bottom:22px}
+  .hero .btn{width:100%}
+  .contato{grid-template-columns:1fr}
+  .eq,.res-grid,.clar-in{grid-template-columns:1fr}
+  .clar-passos li{grid-template-columns:2em 1fr}
+  .clar-passos span{grid-column:2}
+  .clar .btn{width:100%}
+  .res-grid figure+figure img{aspect-ratio:4/3}
+  .eq-lista li{flex-direction:column;gap:2px}
+  .eq-lista span{align-self:flex-start}
+  .gal{scroll-padding-inline:max(5vw,20px)}
+  .equipe,.trat,.res{padding:56px 0}
+  .grid4{grid-template-columns:1fr}
+  .grid4>div,.grid4>div+div,.grid4>div:nth-child(3){display:grid;grid-template-columns:44px 1fr;column-gap:14px;row-gap:6px;padding:22px 0!important;border-left:0;border-top:1px solid var(--line)}
+  .grid4>div:first-child{border-top:0}
+  .grid4 svg{grid-row:span 3;margin:2px 0 0}
+  .grid4 h3,.grid4 p,.grid4 a{grid-column:2}
+  .grid4 a{margin-top:4px}
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1 * max(5vw,20px));padding:0 max(5vw,20px) 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .gal::-webkit-scrollbar{display:none}
+  .gal figure{flex:0 0 42%;scroll-snap-align:start}
+  .info>div{grid-template-columns:1fr;gap:2px}
+  .fim .contato{grid-template-columns:1fr}
+  .fim .info-actions .btn{width:100%}
+}
+@media (max-width:900px){
+  .passos{grid-template-columns:1fr 1fr}
+  .passos li:nth-child(3){padding-left:0;border-left:0}
+  .passos li:nth-child(n+3){border-top:1px solid var(--line)}
+  .faq-in{grid-template-columns:1fr}
+  .rod{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .passos{grid-template-columns:1fr}
+  .passos li,.passos li+li,.passos li:nth-child(3){padding:20px 0;border-left:0;border-top:1px solid var(--line)}
+  .passos li:first-child{border-top:0}
+  .primeira,.faq{padding:56px 0}
+  .mapa{height:220px}
+  .rod{grid-template-columns:1fr;gap:26px}
+  .wa-flut span{display:none}
+}
+@media (max-width:400px){
+  .grid4>div{padding-right:14px}
+  .grid4>div+div{padding-left:14px}
+  .grid4>div:nth-child(3){padding-left:0}
+  .grid4 h3{font-size:1.05rem}
+  .grid4 p{font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<script>try{if(sessionStorage.getItem('sa-intro'))document.documentElement.classList.add('noIntro')}catch(e){}</script>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><img src="img/monograma.png" alt=""></div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Sá+ Odontologia, início"><img src="img/monograma-claro.png" alt="" width="58" height="58"><span>Sá+<small>ODONTOLOGIA</small></span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#tratamentos">Tratamentos</a></li>
+      <li><a href="#clinica">A clínica</a></li>
+      <li><a href="#como-chegar">Como chegar</a></li>
+    </ul>
+    <a class="btn btn-line" href="agendamento.html">Agendar consulta</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span class="hb hb1"></span><span class="hb hb2"></span><span class="hb hb3"></span></button>
+  </div>
+</header>
+
+<main id="conteudo">
+  <div class="hero" id="inicio">
+    <picture>
+      <img src="img/atendimento.webp" srcset="img/atendimento-960.webp 960w, img/atendimento.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="high" alt="Dentista de uniforme grafite atende uma paciente na cadeira do consultório da Sá+">
+    </picture>
+    <div class="hero-text">
+      <p class="status" id="status" role="status" hidden><i aria-hidden="true"></i><span></span></p>
+      <h1>Seu dentista no Janga,<br>perto de casa.</h1>
+      <p>Da limpeza de rotina ao clareamento, aos implantes e ao aparelho, nossa equipe atende você e sua família aqui no Janga.</p>
+      <a class="btn btn-light" id="cta-hero" data-wa="agendar" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <section id="equipe" class="equipe">
+    <div class="wrap eq">
+      <img class="eq-foto" src="img/equipe.webp" loading="lazy" alt="Dra. Beatriz Sá e Dr. Yago Sá de uniforme grafite e braços cruzados no consultório">
+      <div>
+        <h2>Quem cuida do seu sorriso</h2>
+        <p class="eq-txt">A Sá+ é conduzida pela Dra. Beatriz Sá e pelo Dr. Yago Sá. Os dois acompanham cada paciente de perto, da primeira avaliação ao fim do tratamento.</p>
+        <ul class="eq-lista">
+          <!-- Adicionar CRO e especialidade quando a clínica confirmar -->
+          <li><strong>Dra. Beatriz Sá</strong><span>Cirurgiã-dentista</span></li>
+          <li><strong>Dr. Yago Sá</strong><span>Cirurgião-dentista</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tratamentos" class="trat">
+    <div class="wrap">
+      <h2>Como podemos cuidar do seu sorriso?</h2>
+      <div class="grid4" id="trat"></div>
+    </div>
+  </section>
+
+  <section id="clareamento" class="clar">
+    <div class="wrap clar-in">
+      <div>
+        <p class="clar-tag rv" style="--i:0">Clareamento supervisionado</p>
+        <h2 class="rv" style="--i:1">Um sorriso mais claro, com acompanhamento</h2>
+        <p class="clar-txt rv" style="--i:2">Na Sá+, o clareamento combina uma sessão no consultório com o uso da moldeira em casa. A equipe define o protocolo para o seu caso, entrega o material e acompanha cada etapa.</p>
+        <ol class="clar-passos">
+          <li class="rv" style="--i:3"><strong>Avaliação</strong><span>Conferimos a saúde dos dentes e da gengiva antes de começar.</span></li>
+          <li class="rv" style="--i:4"><strong>Sessão no consultório</strong><span>Primeira etapa feita pela equipe, com proteção da gengiva.</span></li>
+          <li class="rv" style="--i:5"><strong>Continuação em casa</strong><span>Moldeira e gel com orientação de uso e retornos combinados.</span></li>
+        </ol>
+        <a class="btn btn-dark rv" style="--i:6" id="cta-clar" href="#" target="_blank" rel="noopener">Perguntar sobre clareamento <span aria-hidden="true">→</span></a>
+      </div>
+      <img class="clar-foto" src="img/clareamento.webp" loading="lazy" alt="Paciente da Sá+ conferindo o sorriso no espelho durante o clareamento">
+    </div>
+  </section>
+
+  <section id="resultados" class="res">
+    <div class="wrap">
+      <h2>Resultados de pacientes da Sá+</h2>
+      <!-- Publicado com autorização por escrito dos pacientes (CFO). Manter o termo arquivado. -->
+      <div class="res-grid">
+        <figure><img src="img/antes-depois.webp" loading="lazy" alt="Antes e depois de tratamento estético: dentes amarelados e desalinhados acima, sorriso claro e uniforme abaixo"><figcaption>Estética dental · antes e depois</figcaption></figure>
+        <figure><img src="img/ortodontia.webp" loading="lazy" alt="Paciente em atendimento de ortodontia com aparelho fixo"><figcaption>Ortodontia · manutenção do aparelho</figcaption></figure>
+      </div>
+      <p class="res-nota">Cada tratamento depende de avaliação individual. Os resultados variam de paciente para paciente.</p>
+    </div>
+  </section>
+
+  <section id="primeira-consulta" class="primeira">
+    <div class="wrap">
+      <h2>Sua primeira consulta na Sá+</h2>
+      <p class="lead">Do primeiro contato ao plano de tratamento, você sabe o que vai acontecer em cada etapa.</p>
+      <ol class="passos">
+        <li><h3>Fale com a recepção</h3><p>Pelo WhatsApp, você escolhe o melhor dia e turno para a avaliação.</p><a class="link" data-wa="agendar" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a></li>
+        <li><h3>Preencha a ficha de saúde</h3><p>Responda pelo celular antes de vir. Assim a consulta rende mais.</p><a class="link" href="anamnese.html">Abrir ficha de saúde</a></li>
+        <li><h3>Avaliação com a equipe</h3><p>Exame completo, conversa sobre o que você sente e o que gostaria de mudar no sorriso.</p></li>
+        <li><h3>Plano de tratamento</h3><p>Você recebe as opções com etapas e valores explicados antes de começar qualquer procedimento.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="clinica" class="clinica">
+    <div class="wrap">
+      <h2>Por dentro da Sá+</h2>
+      <div class="gal" tabindex="0" aria-label="Galeria de fotos da clínica">
+        <figure><div class="foto"><img src="img/recepcao.webp" loading="lazy" alt="Recepção da Sá+ com balcão de madeira clara e poltronas brancas"></div><figcaption>Recepção</figcaption></figure>
+        <figure><div class="foto"><img src="img/sala-1.webp" loading="lazy" alt="Consultório da Sá+ com cadeira odontológica cinza"></div><figcaption>Consultório</figcaption></figure>
+        <figure><div class="foto"><img src="img/sala-2.webp" loading="lazy" alt="Consultório da Sá+ com cadeira odontológica em tom areia"></div><figcaption>Sala de atendimento</figcaption></figure>
+        <figure><div class="foto"><img src="img/atendimento-960.webp" loading="lazy" alt="Dentista da Sá+ durante um atendimento" style="object-position:78% 50%"></div><figcaption>Atendimento</figcaption></figure>
+      </div>
+      <div class="depo">
+        <blockquote>“Todos muito atenciosos, clínica aconchegante e atendimento de qualidade.”</blockquote>
+        <cite>Júlia Veríssimo · Avaliação no Google</cite>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" class="faq">
+    <div class="wrap faq-in">
+      <div class="faq-lado">
+        <h2>Perguntas frequentes</h2>
+        <p>Não encontrou sua dúvida? A recepção responde pelo WhatsApp.</p>
+        <a class="btn btn-dark" data-wa="duvida" href="#" target="_blank" rel="noopener">Tirar uma dúvida <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="faq-lista">
+        <details><summary>Vocês atendem crianças?</summary><div class="resp"><p>Sim. A Sá+ atende adultos e crianças. Na consulta infantil, o responsável acompanha a criança e preenche a ficha de saúde.</p></div></details>
+        <details><summary>Como funciona a primeira consulta?</summary><div class="resp"><p>É uma avaliação: a equipe conversa com você, examina dentes e gengiva e explica as opções de tratamento com etapas e valores antes de começar qualquer procedimento.</p></div></details>
+        <details><summary>Preciso preencher alguma ficha antes?</summary><div class="resp"><p>Sim, a ficha de saúde. Você pode <a href="anamnese.html">preencher pelo celular</a> e enviar para a recepção pelo WhatsApp, ou responder na clínica no dia da consulta.</p></div></details>
+        <details><summary>O clareamento causa sensibilidade?</summary><div class="resp"><p>Algumas pessoas sentem sensibilidade temporária durante o clareamento. Por isso a equipe avalia dentes e gengiva antes de começar e acompanha cada etapa, ajustando o protocolo quando necessário.</p></div></details>
+        <details><summary>Vocês aceitam convênio? Quais as formas de pagamento?</summary><div class="resp"><p>Fale com a recepção pelo WhatsApp para saber os convênios atendidos e as formas de pagamento disponíveis para o seu tratamento.</p></div></details>
+        <details><summary>Quais são os horários de atendimento?</summary><div class="resp"><p id="faq-hor"></p></div></details>
+        <details><summary>Onde fica a clínica?</summary><div class="resp"><p><span id="faq-end"></span>. <a id="faq-rota" href="#" target="_blank" rel="noopener">Traçar rota no Google Maps</a>.</p></div></details>
+        <details><summary>Como remarco ou cancelo uma consulta?</summary><div class="resp"><p>Avise a recepção pelo WhatsApp com antecedência. Assim o horário pode ser oferecido a outro paciente e a equipe encontra uma nova data para você.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-chegar" class="fim">
+    <div class="wrap contato">
+      <img class="fachada" src="img/fachada.webp" loading="lazy" alt="Fachada da Sá+ Odontologia, com o letreiro na galeria de lojas">
+      <div>
+        <h2>Vamos marcar sua consulta?</h2>
+        <p class="sub">Fale com a recepção pelo WhatsApp e consulte os horários disponíveis.</p>
+        <p class="status" id="status-2" hidden><i aria-hidden="true"></i><span></span></p>
+        <ul class="info">
+          <li><span class="loja" id="c-loja"></span> <span id="c-end"></span></li>
+          <li id="c-hor"></li>
+          <li><a class="link" id="c-tel" href="#"></a> · <a class="link" id="c-ig" href="#" target="_blank" rel="noopener"></a></li>
+        </ul>
+        <div class="info-actions">
+          <a class="btn btn-light" data-wa="agendar" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp <span aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href="agendamento.html">Escolher dia e turno</a>
+          <a class="btn btn-line" id="c-rota" href="#" target="_blank" rel="noopener">Traçar rota</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="mapa">
+        <p class="mapa-sem">Mapa da Sá+ · Galeria Estela, Janga</p>
+        <iframe id="mapa" title="Mapa com a localização da Sá+ Odontologia na Galeria Estela, Janga" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="mapa-link" id="mapa-link" href="#" target="_blank" rel="noopener">Abrir no Google Maps <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rod">
+      <div>
+        <div class="rod-marca"><img src="img/monograma-claro.png" alt="" width="36" height="36">Sá+ Odontologia</div>
+        <p class="rod-frase">Sorrisos que conectam saúde, autoestima e bem-estar.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="#tratamentos">Tratamentos</a></li>
+          <li><a href="#clareamento">Clareamento</a></li>
+          <li><a href="#equipe">Equipe</a></li>
+          <li><a href="#duvidas">Perguntas frequentes</a></li>
+          <li><a href="agendamento.html">Agendar consulta</a></li>
+          <li><a href="anamnese.html">Ficha de saúde</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><span id="r-loja"></span> · <span id="r-end"></span></li>
+          <li><a id="r-tel" href="#"></a></li>
+          <li><a id="r-ig" href="#" target="_blank" rel="noopener"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Horários</h3>
+        <ul id="r-hor"></ul>
+      </div>
+    </div>
+    <div class="rod-base">
+      <span>© <span id="ano"></span> Sá+ Odontologia · Janga, Paulista – PE</span>
+      <span id="rt" hidden></span>
+      <a href="privacidade.html">Política de privacidade</a>
+      <span>Desenvolvido pelo estúdio MangueX</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flut" id="wa-flut" data-wa="agendar" href="#" target="_blank" rel="noopener" aria-label="Falar com a recepção pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg><span>Falar com a recepção</span></a>
+
+<script src="config.js"></script>
+<script>
+{
+/* ===== CONFIGURAÇÃO (ver config.js) — dados editáveis da clínica ===== */
+const SA = window.SA;
+/* ===================================================== */
+
+const $ = s => document.querySelector(s);
+const wa = m => `https://wa.me/${SA.whatsapp}?text=${encodeURIComponent(m)}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#trat').innerHTML = SA.tratamentos.map(t => `<div>
+  <svg viewBox="0 0 24 24" aria-hidden="true">${t.icone}</svg>
+  <h3>${esc(t.nome)}</h3><p>${esc(t.texto)}</p></div>`).join('');
+
+$('#cta-clar').href = wa(SA.mensagens.tratamento('clareamento supervisionado'));
+document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(SA.mensagens[a.dataset.wa]));
+$('#c-end').textContent = SA.endereco;
+$('#c-loja').textContent = SA.loja;
+$('#c-hor').textContent = SA.horarios.join(' · ');
+$('#c-tel').textContent = SA.telefone; $('#c-tel').href = 'tel:+' + SA.whatsapp;
+$('#c-ig').textContent = SA.instagram.usuario; $('#c-ig').href = SA.instagram.url;
+$('#c-rota').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(SA.destinoMapa);
+$('#ano').textContent = new Date().getFullYear();
+
+// perguntas frequentes, rodapé e mapa (dados do config.js)
+$('#faq-hor').textContent = SA.horarios.join('; ') + '.';
+$('#faq-end').textContent = `${SA.loja}, ${SA.endereco}`;
+const rota = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(SA.destinoMapa);
+$('#faq-rota').href = rota;
+$('#r-loja').textContent = SA.loja; $('#r-end').textContent = SA.endereco;
+$('#r-tel').textContent = SA.telefone; $('#r-tel').href = 'tel:+' + SA.whatsapp;
+$('#r-ig').textContent = SA.instagram.usuario; $('#r-ig').href = SA.instagram.url;
+$('#r-hor').innerHTML = SA.horarios.map(h => `<li>${esc(h)}</li>`).join('');
+if (SA.responsavelTecnico && SA.responsavelTecnico.nome) { $('#rt').textContent = `Responsável técnico: ${SA.responsavelTecnico.nome}${SA.responsavelTecnico.cro ? ' · CRO-PE ' + SA.responsavelTecnico.cro : ''}`; $('#rt').hidden = false; }
+$('#mapa-link').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sá+ Odontologia ' + SA.destinoMapa);
+const mapa = $('#mapa');
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { mapa.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(SA.destinoMapa) + '&z=17&output=embed'; o.disconnect(); } }, { rootMargin: '300px' }).observe(mapa);
+
+// selo "Aberto agora" (horário de Recife)
+function statusClinica() {
+  const F = SA.funcionamento; if (!F) return null;
+  const partes = new Intl.DateTimeFormat('en-US', { timeZone: SA.fusoHorario || 'America/Recife', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+  const get = t => (partes.find(p => p.type === t) || {}).value;
+  const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const agora = +get('hour') + (+get('minute')) / 60;
+  const nomes = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  const h = x => `${Math.floor(x)}h${x % 1 ? String(Math.round(x % 1 * 60)).padStart(2, '0') : ''}`;
+  const hoje = F[dia];
+  if (hoje && agora >= hoje[0] && agora < hoje[1]) return { aberto: true, txt: `Aberto agora · fecha às ${h(hoje[1])}` };
+  if (hoje && agora < hoje[0]) return { aberto: false, txt: `Fechado · abre hoje às ${h(hoje[0])}` };
+  for (let i = 1; i <= 7; i++) { const d = (dia + i) % 7; if (F[d]) return { aberto: false, txt: `Fechado · abre ${i === 1 ? 'amanhã' : nomes[d]} às ${h(F[d][0])}` }; }
+  return null;
+}
+function mostraStatus() {
+  const st = statusClinica(); if (!st) return;
+  ['#status', '#status-2'].forEach(id => { const el = $(id); el.querySelector('span').textContent = st.txt; el.classList.toggle('aberto', st.aberto); el.hidden = false; });
+}
+mostraStatus(); setInterval(mostraStatus, 60000);
+
+// botão flutuante: aparece depois da abertura e some no contato
+const flut = $('#wa-flut'); let passouHero = false, noContato = false;
+const flutAtualiza = () => flut.classList.toggle('show', passouHero && !noContato);
+new IntersectionObserver(es => { passouHero = !es[0].isIntersecting; flutAtualiza(); }).observe($('#cta-hero'));
+new IntersectionObserver(es => { noContato = es[0].isIntersecting; flutAtualiza(); }, { threshold: 0, rootMargin: '0px 0px -30% 0px' }).observe($('#como-chegar'));
+
+const mb = $('.menu-btn'), menu = $('#menu');
+const fechar = () => { menu.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-label', 'Abrir menu'); };
+mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); mb.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu'); });
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') fechar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { fechar(); mb.focus(); } });
+
+const clar = $('#clareamento');
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { clar.classList.add('vis'); setTimeout(() => clar.classList.add('pronto'), 1400); io.disconnect(); } }), { threshold: .2 }); io.observe(clar); } else clar.classList.add('vis', 'pronto');
+const intro = $('#intro');
+if (!document.documentElement.classList.contains('noIntro')) {
+  try { sessionStorage.setItem('sa-intro', '1'); } catch (e) {}
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fim = () => { intro.classList.add('out'); setTimeout(() => intro.remove(), 700); };
+  setTimeout(fim, rm ? 0 : 550);
+  intro.addEventListener('click', fim);
+} else intro.remove();
+}
+</script>
+</body>
+</html>

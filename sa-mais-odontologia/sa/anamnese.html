@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de saúde | Sá+ Odontologia</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#515151">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prontuario.css">
+</head>
+<body>
+<header class="top">
+  <div class="nav">
+    <a class="brand" href="index.html" aria-label="Sá+ Odontologia, página inicial"><img src="img/monograma-claro.png" alt="" width="42" height="42"><span>Sá+<small>ODONTOLOGIA</small></span></a>
+    <span class="nav-tag">Ficha de saúde do paciente</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Antes da sua consulta</h1>
+    <p>Responda com calma: estas informações ajudam a equipe da Sá+ a cuidar de você com segurança. Leva cerca de 8 minutos. Se a consulta for de uma criança, quem preenche é o responsável.</p>
+    <p class="aviso">Suas respostas não ficam salvas no site. No final, você envia a ficha direto para a recepção pelo WhatsApp.</p>
+  </div>
+
+  <form id="form" novalidate>
+    <div id="campos"></div>
+
+    <section class="bloco" id="s-consent">
+      <h2><span class="num">✓</span>Declaração</h2>
+      <label class="chip" style="display:block"><input type="checkbox" id="declaro" required><span style="border-radius:12px;padding:14px 18px;line-height:1.5;min-height:0">Declaro que as informações acima são verdadeiras e que não omiti nada sobre meu estado de saúde (ou do menor sob minha responsabilidade). Autorizo a Sá+ Odontologia a usar estes dados apenas para o meu atendimento, conforme a Lei Geral de Proteção de Dados (LGPD) e a <a href="privacidade.html" target="_blank" rel="noopener" style="position:relative;z-index:2">política de privacidade</a>.</span></label>
+    </section>
+
+    <div class="ok" id="ok" hidden>
+      <h3>Ficha pronta</h3>
+      <p id="ok-txt">Agora envie o arquivo para a recepção. No celular, toque em "Enviar pelo WhatsApp" e escolha a conversa da Sá+. No computador, baixe o arquivo e anexe na conversa.</p>
+      <div class="acoes">
+        <button type="button" class="btn areia" id="compartilhar">Enviar pelo WhatsApp</button>
+        <button type="button" class="btn claro" id="baixar" style="color:var(--bg);border-color:rgba(255,251,248,.5)">Baixar arquivo</button>
+        <a class="btn claro" id="abrir-wa" href="#" target="_blank" rel="noopener" style="color:var(--bg);border-color:rgba(255,251,248,.5)">Abrir conversa da Sá+</a>
+      </div>
+    </div>
+  </form>
+</main>
+
+<div class="barra">
+  <div class="barra-in">
+    <span class="progresso" id="progresso"></span>
+    <button type="button" class="btn" id="concluir">Concluir ficha</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="prontuario-campos.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const form = $('#form');
+PRONT.render($('#campos'));
+PRONT.mascaras(form);
+PRONT.atualizar(form);
+
+const progresso = () => {
+  const blocos = [...form.querySelectorAll('.bloco:not([hidden])')];
+  const feitos = blocos.filter(b => [...b.querySelectorAll('input,textarea')].some(i => !i.disabled && ((i.type === 'radio' || i.type === 'checkbox') ? i.checked : i.value.trim() && !i.defaultValue))).length;
+  $('#progresso').textContent = `${feitos} de ${blocos.length} partes respondidas`;
+};
+form.addEventListener('change', () => { PRONT.atualizar(form); progresso(); });
+form.addEventListener('input', progresso);
+progresso();
+
+let arquivo = null;
+function montar() {
+  const info = PRONT.atualizar(form);
+  const dados = PRONT.ler(form, '#campos');
+  const pacote = { tipo: 'sa-anamnese', versao: 1, enviado_em: new Date().toISOString(), menor: info.menor, dados };
+  const nome = (dados.nome || 'paciente').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
+  const texto = JSON.stringify(pacote, null, 1);
+  arquivo = { nome: `ficha-sa-${nome}.json`, texto, pacote };
+  // Apresentação: deixa a última ficha disponível para o prontuário neste mesmo navegador.
+  try { localStorage.setItem('sa-anamnese-demo', texto); } catch (e) {}
+}
+
+$('#concluir').addEventListener('click', () => {
+  PRONT.atualizar(form);
+  form.querySelectorAll('.invalido').forEach(e => e.classList.remove('invalido'));
+  const falta = PRONT.faltando(form);
+  const dec = $('#declaro');
+  if (falta.length || !dec.checked) {
+    falta.forEach(e => e.classList.add('invalido'));
+    const alvo = falta[0] || dec;
+    alvo.scrollIntoView({ behavior: 'smooth', block: 'center' }); alvo.focus({ preventScroll: true });
+    $('#progresso').textContent = falta.length ? 'Preencha os campos marcados com *' : 'Marque a declaração para concluir';
+    return;
+  }
+  montar();
+  const w = window.SA;
+  $('#abrir-wa').href = `https://wa.me/${w.whatsapp}?text=${encodeURIComponent('Olá! Preenchi a ficha de saúde pelo site da Sá+ e vou enviar o arquivo aqui.')}`;
+  $('#ok').hidden = false;
+  $('#ok').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  $('#progresso').textContent = 'Ficha concluída';
+});
+
+$('#baixar').addEventListener('click', () => {
+  if (!arquivo) return;
+  try {
+    const url = URL.createObjectURL(new Blob([arquivo.texto], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = url; a.download = arquivo.nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch (e) { $('#ok-txt').textContent = 'Não foi possível baixar aqui. Na versão publicada do site, o arquivo é baixado normalmente.'; }
+});
+
+$('#compartilhar').addEventListener('click', async () => {
+  if (!arquivo) return;
+  try {
+    const f = new File([arquivo.texto], arquivo.nome, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Ficha de saúde – Sá+' }); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  $('#baixar').click();
+  $('#ok-txt').textContent = 'O arquivo foi baixado. Agora abra a conversa da Sá+ e anexe o arquivo na mensagem.';
+});
+}
+</script>
+</body>
+</html>

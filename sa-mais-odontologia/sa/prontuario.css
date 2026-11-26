@@ -1,0 +1,72 @@
+/* Sá+ — estilo compartilhado da anamnese e do prontuário */
+@font-face{font-family:"Prescripto";src:url("fonts/Prescripto-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Prescripto";src:url("fonts/Prescripto-Bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
+:root{--bg:#FFFBF8;--ink:#515151;--soft:#6a6a6a;--line:#e7e0d9;--sand:#E6D8C5;--sand-2:#EFE5D8;--deep:#3a3a3a;--err:#a2432f;--font:"Prescripto",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:Sora,var(--font);font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+
+header.top{background:var(--ink);color:var(--bg)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:0 6%}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:1.5rem;line-height:1}
+.brand img{width:42px;height:42px}
+.brand span{display:flex;flex-direction:column;gap:4px}
+.brand small{font-size:.6rem;letter-spacing:.22em;font-weight:500}
+.nav-tag{font-size:.9rem;opacity:.85}
+
+.wrap{max-width:980px;margin:0 auto;padding:clamp(32px,5vw,64px) 6% 120px}
+.intro h1{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:12px}
+.intro p{color:var(--soft);max-width:38em}
+.aviso{margin-top:18px;padding:14px 18px;border-radius:10px;background:var(--sand-2);font-size:.92rem;max-width:44em}
+
+.bloco{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.bloco h2{display:flex;align-items:baseline;gap:14px;font-size:1.45rem;margin-bottom:22px}
+.num{font-size:.85rem;font-weight:500;color:var(--soft);letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}
+.campo{border:0}
+.campo.largo{grid-column:1/-1}
+.campo label,.campo legend{display:block;font-weight:500;margin-bottom:8px;font-size:.97rem}
+.campo em{color:var(--err);font-style:normal}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],textarea,select{width:100%;min-height:50px;padding:11px 14px;font:400 16px/1.4 var(--font);color:var(--ink);background:#fff;border:1px solid #d9d0c6;border-radius:8px}
+textarea{resize:vertical;min-height:80px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(81,81,81,.12)}
+.invalido{border-color:var(--err)!important}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #d9d0c6;border-radius:999px;background:#fff;font-size:.93rem;transition:background .15s,color .15s,border-color .15s}
+.chip input:hover+span{border-color:var(--ink)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.chips.mini .chip span{min-height:38px;padding:0 14px;font-size:.88rem}
+.det{margin-top:12px}
+.det label{font-weight:400;color:var(--soft);font-size:.9rem}
+.grade-lista{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.grade-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:8px;font:600 1rem/1 var(--font);text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;background:var(--ink);color:var(--bg);transition:background .2s}
+.btn:hover{background:#3e3e3e}
+.btn.claro{background:transparent;color:var(--ink)}
+.btn.claro:hover{background:#f3ede7}
+.btn.areia{background:var(--sand);border-color:var(--sand);color:var(--deep)}
+.btn svg{width:20px;height:20px}
+
+.barra{position:sticky;bottom:0;z-index:20;background:rgba(255,251,248,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:14px 6%}
+.barra-in{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.progresso{font-size:.9rem;color:var(--soft)}
+
+.ok{margin-top:24px;padding:20px 22px;border-radius:12px;background:var(--deep);color:var(--bg)}
+.ok h3{font-size:1.2rem;margin-bottom:8px}
+.ok p{color:rgba(255,251,248,.85);font-size:.95rem;margin-bottom:14px}
+.ok .acoes{display:flex;flex-wrap:wrap;gap:10px}
+
+@media (max-width:640px){
+  .grid,.grade-lista{grid-template-columns:1fr}
+  .nav-tag{display:none}
+  .barra .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

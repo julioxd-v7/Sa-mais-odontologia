@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar consulta | Sá+ Odontologia – Janga, Paulista</title>
+<meta name="description" content="Escolha o tratamento, o dia e o turno e envie seu pedido de consulta para a recepção da Sá+ Odontologia pelo WhatsApp.">
+<meta name="theme-color" content="#515151">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Prescripto";src:url("fonts/Prescripto-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Prescripto";src:url("fonts/Prescripto-Bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
+:root{--bg:#FFFBF8;--ink:#515151;--soft:#6a6a6a;--line:#e7e0d9;--sand:#E6D8C5;--deep:#3a3a3a;--err:#a2432f;--font:"Prescripto",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+h1,h2{font-family:Sora,var(--font);font-weight:600;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+
+header{background:var(--ink);color:var(--bg)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;padding:0 7%}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:1.6rem;line-height:1}
+.brand img{width:46px;height:46px}
+.brand span{display:flex;flex-direction:column;gap:4px}
+.brand small{font-size:.62rem;letter-spacing:.22em;font-weight:500}
+.voltar{font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.voltar:hover{text-decoration:underline;text-underline-offset:5px}
+
+main{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) 7% 80px;display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,5vw,72px);align-items:start}
+.intro h1{font-size:clamp(2.2rem,4.4vw,3.4rem);margin-bottom:14px}
+.intro p{color:var(--soft);max-width:34em;margin-bottom:36px}
+
+fieldset{border:0;margin-bottom:30px}
+legend,.lbl{display:block;font-weight:500;font-size:1rem;margin-bottom:12px}
+legend small,.lbl small{font-weight:400;color:var(--soft);font-size:.88rem;margin-left:6px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campo label{display:block;font-weight:500;margin-bottom:8px}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;min-height:52px;padding:12px 16px;font:400 16px/1.4 var(--font);color:var(--ink);background:#fff;border:1px solid #d9d0c6;border-radius:8px;transition:border-color .2s}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(81,81,81,.12)}
+.invalido input,.invalido textarea{border-color:var(--err)}
+.erro{display:none;color:var(--err);font-size:.88rem;margin-top:8px}
+.invalido .erro{display:block}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chip span{display:flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid #d9d0c6;border-radius:999px;background:#fff;font-size:.95rem;transition:background .2s,border-color .2s,color .2s}
+.chip input:hover+span{border-color:var(--ink)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.chip input:disabled+span{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.chip input:disabled{cursor:not-allowed}
+.turno span{flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 20px;border-radius:12px;min-width:150px;line-height:1.3}
+.turno small{font-size:.82rem;opacity:.75}
+.dica{font-size:.88rem;color:var(--soft);margin-top:10px}
+#outro-nome-wrap{margin-top:14px}
+[hidden]{display:none!important}
+
+.enviar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:8px;font:600 1rem/1 var(--font);text-decoration:none;border:0;cursor:pointer;background:var(--ink);color:var(--bg);transition:background .2s}
+.btn:hover{background:#3e3e3e}
+.btn svg{width:20px;height:20px}
+.privacidade{font-size:.85rem;color:var(--soft);max-width:26em}
+
+aside{position:sticky;top:24px;background:var(--deep);color:var(--bg);border-radius:12px;padding:28px}
+aside h2{font-size:1.35rem;margin-bottom:16px}
+.resumo{list-style:none;display:grid;gap:10px;margin-bottom:22px;font-size:.95rem}
+.resumo li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,251,248,.12)}
+.resumo dt,.resumo .k{color:rgba(255,251,248,.6)}
+.resumo .v.vazio{color:rgba(255,251,248,.38)}
+.info{font-size:.9rem;color:rgba(255,251,248,.75);display:grid;gap:6px}
+.loja{display:inline-block;background:var(--sand);color:var(--deep);border-radius:6px;padding:1px 8px;font-weight:600;font-size:.85rem;margin-right:6px}
+.info a{color:var(--bg)}
+
+.ok{display:none;margin-top:18px;padding:16px 18px;border-radius:8px;background:#efe5d8;font-size:.95rem}
+.ok.show{display:block}
+
+footer{border-top:1px solid var(--line);padding:24px 7% 32px;font-size:.85rem;color:var(--soft)}
+
+@media (max-width:900px){
+  main{grid-template-columns:1fr}
+  aside{position:static;order:2}
+}
+@media (max-width:560px){
+  .campos{grid-template-columns:1fr}
+  .nav{height:68px}
+  .brand{font-size:1.4rem}.brand img{width:40px;height:40px}.brand small{display:none}
+  .turno{flex:1 1 100%}.turno span{width:100%}
+  .btn{width:100%}
+  .resumo li{grid-template-columns:1fr;gap:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html" aria-label="Sá+ Odontologia, voltar para a página inicial"><img src="img/monograma-claro.png" alt="" width="46" height="46"><span>Sá+<small>ODONTOLOGIA</small></span></a>
+    <a class="voltar" href="index.html"><span aria-hidden="true">←</span> Voltar ao site</a>
+  </div>
+</header>
+
+<main>
+  <div>
+    <div class="intro">
+      <h1>Agende sua consulta</h1>
+      <p>Escolha o tratamento, o dia e o turno. Ao enviar, o WhatsApp abre com o seu pedido pronto, e a recepção confirma o horário com você.</p>
+    </div>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Seus dados</legend>
+        <div class="campos">
+          <div class="campo" id="c-nome">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" required>
+            <p class="erro" id="e-nome">Digite seu nome.</p>
+          </div>
+          <div class="campo" id="c-tel">
+            <label for="tel">Seu WhatsApp</label>
+            <input type="tel" id="tel" name="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(81) 9 0000-0000" required>
+            <p class="erro" id="e-tel">Digite um número com DDD.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset id="c-para">
+        <legend>A consulta é para quem?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="para" value="mim" checked><span>Para mim</span></label>
+          <label class="chip"><input type="radio" name="para" value="filho"><span>Para meu filho ou filha</span></label>
+          <label class="chip"><input type="radio" name="para" value="outra"><span>Para outra pessoa</span></label>
+        </div>
+        <div class="campo" id="outro-nome-wrap" hidden>
+          <label for="paciente">Nome de quem vai ser atendido</label>
+          <input type="text" id="paciente" name="paciente">
+          <p class="erro">Digite o nome do paciente.</p>
+        </div>
+      </fieldset>
+
+      <fieldset id="c-trat">
+        <legend>Tratamento</legend>
+        <div class="chips" id="lista-trat"></div>
+        <p class="erro">Escolha um tratamento ou "Ainda não sei".</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Quando prefere?</legend>
+        <div class="campos">
+          <div class="campo" id="c-dia">
+            <label for="dia">Dia preferido</label>
+            <input type="date" id="dia" name="dia" required>
+            <p class="erro" id="e-dia">Escolha um dia.</p>
+          </div>
+        </div>
+        <p class="lbl" style="margin-top:22px" id="l-turno">Turno</p>
+        <div class="chips" id="c-turno" role="radiogroup" aria-labelledby="l-turno">
+          <label class="chip turno"><input type="radio" name="turno" value="manhã"><span>Manhã<small>das 8h às 12h</small></span></label>
+          <label class="chip turno"><input type="radio" name="turno" value="tarde"><span>Tarde<small>das 12h às 19h</small></span></label>
+        </div>
+        <p class="dica" id="dica-turno"></p>
+        <p class="erro" id="e-turno">Escolha um turno.</p>
+      </fieldset>
+
+      <fieldset>
+        <label class="lbl" for="obs">Quer contar algo para a equipe? <small>opcional</small></label>
+        <textarea id="obs" name="obs" maxlength="400" placeholder="Ex.: sinto sensibilidade ao tomar gelado"></textarea>
+      </fieldset>
+
+      <div class="enviar">
+        <a class="btn" id="enviar" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+          Enviar pedido pelo WhatsApp
+        </a>
+        <p class="privacidade">Seus dados vão direto para a conversa com a recepção. O site não guarda nenhuma informação.</p>
+      </div>
+      <p class="ok" id="ok" role="status">Pronto! Se o WhatsApp não abriu, chame a recepção no <a id="ok-tel" href="#"></a>. O horário só fica marcado depois que a recepção confirmar.</p>
+    </form>
+  </div>
+
+  <aside aria-labelledby="t-resumo">
+    <h2 id="t-resumo">Seu pedido</h2>
+    <ul class="resumo">
+      <li><span class="k">Paciente</span><span class="v" id="r-pac"></span></li>
+      <li><span class="k">Tratamento</span><span class="v" id="r-trat"></span></li>
+      <li><span class="k">Dia</span><span class="v" id="r-dia"></span></li>
+      <li><span class="k">Turno</span><span class="v" id="r-turno"></span></li>
+    </ul>
+    <div class="info">
+      <p><span class="loja" id="i-loja"></span><span id="i-end"></span></p>
+      <p id="i-hor"></p>
+      <p>Prefere ligar? <a id="i-tel" href="#"></a></p>
+    </div>
+  </aside>
+</main>
+
+<footer>© <span id="ano"></span> Sá+ Odontologia · Janga, Paulista – PE · <a href="privacidade.html">Política de privacidade</a></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const SA = window.SA;
+const $ = s => document.querySelector(s);
+const form = $('#form');
+
+const TRAT = ["Limpeza e prevenção", "Clareamento", "Ortodontia", "Implantes dentários", "Estética dental", "Atendimento infantil", "Ainda não sei"];
+$('#lista-trat').innerHTML = TRAT.map((t, i) =>
+  `<label class="chip"><input type="radio" name="trat" value="${t}"${i === TRAT.length - 1 ? '' : ''}><span>${t}</span></label>`).join('');
+
+// dados da clínica
+$('#i-loja').textContent = SA.loja;
+$('#i-end').textContent = SA.endereco;
+$('#i-hor').textContent = SA.horarios.join(' · ');
+const tel = 'tel:+' + SA.whatsapp;
+$('#i-tel').textContent = $('#ok-tel').textContent = SA.telefone;
+$('#i-tel').href = $('#ok-tel').href = tel;
+$('#ano').textContent = new Date().getFullYear();
+
+// data mínima: hoje
+const hoje = new Date(); hoje.setHours(0,0,0,0);
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+$('#dia').min = iso(hoje);
+const max = new Date(hoje); max.setDate(max.getDate() + 60); $('#dia').max = iso(max);
+
+// pré-seleção via ?t= (links dos tratamentos)
+try { const t = new URLSearchParams(location.search).get('t'); if (t) { const r = [...form.trat].find(x => x.value.toLowerCase().startsWith(t.toLowerCase())); if (r) r.checked = true; } } catch (e) {}
+
+// telefone com máscara simples
+$('#tel').addEventListener('input', e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  let v = d;
+  if (d.length > 2) v = `(${d.slice(0,2)}) ${d.slice(2)}`;
+  if (d.length > 7) v = `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`;
+  e.target.value = v;
+});
+
+const diaData = () => { const v = form.dia.value; if (!v) return null; const [y,m,d] = v.split('-').map(Number); return new Date(y, m-1, d); };
+const fmtDia = d => d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+const valor = n => { const r = [...form.querySelectorAll(`[name=${n}]`)].find(x => x.checked); return r ? r.value : ''; };
+
+function turnos() {
+  const d = diaData(), tarde = form.querySelector('[name=turno][value=tarde]');
+  const sab = d && d.getDay() === 6;
+  tarde.disabled = !!sab;
+  if (sab && tarde.checked) tarde.checked = false;
+  $('#dica-turno').textContent = sab ? 'Aos sábados a clínica atende das 8h às 14h, então só o turno da manhã está disponível.' : '';
+}
+
+function erroDia() {
+  const d = diaData();
+  if (!d) return 'Escolha um dia.';
+  if (d < hoje) return 'Escolha uma data a partir de hoje.';
+  if (d.getDay() === 0) return 'Aos domingos a clínica fica fechada. Escolha outro dia.';
+  return '';
+}
+
+function paciente() {
+  const p = valor('para'), nome = form.nome.value.trim();
+  if (p === 'mim') return nome || '';
+  if (p === 'filho') return form.paciente.value.trim() ? `${form.paciente.value.trim()} (filho/filha)` : 'Meu filho ou filha';
+  return form.paciente.value.trim();
+}
+
+function mensagem() {
+  const d = diaData(), p = valor('para');
+  const linhas = [
+    'Olá! Gostaria de agendar uma consulta pelo site da Sá+.',
+    '',
+    `Nome: ${form.nome.value.trim()}`,
+    p === 'mim' ? 'Consulta para: mim' : `Consulta para: ${paciente()}`,
+    `Tratamento: ${valor('trat')}`,
+    `Dia preferido: ${d ? fmtDia(d) : ''}`,
+    `Turno: ${valor('turno')}`,
+    `Meu WhatsApp: ${form.tel.value}`
+  ];
+  const obs = form.obs.value.trim();
+  if (obs) linhas.push(`Observação: ${obs}`);
+  linhas.push('', 'Quais horários estão disponíveis?');
+  return linhas.join('\n');
+}
+
+function resumo() {
+  const set = (id, v, vazio) => { const el = $(id); el.textContent = v || vazio; el.classList.toggle('vazio', !v); };
+  set('#r-pac', paciente(), 'A preencher');
+  set('#r-trat', valor('trat'), 'Escolha um tratamento');
+  const d = diaData(); set('#r-dia', d && !erroDia() ? fmtDia(d) : '', 'Escolha um dia');
+  set('#r-turno', valor('turno'), 'Escolha um turno');
+  $('#enviar').href = `https://wa.me/${SA.whatsapp}?text=${encodeURIComponent(mensagem())}`;
+}
+
+function validar() {
+  const marca = (id, bad, msg) => { const el = $(id); el.classList.toggle('invalido', bad); if (msg) el.querySelector('.erro').textContent = msg; return !bad; };
+  const nomeOk = marca('#c-nome', form.nome.value.trim().length < 2);
+  const telOk = marca('#c-tel', form.tel.value.replace(/\D/g, '').length < 10);
+  const precisaPac = valor('para') === 'outra';
+  const pacOk = marca('#outro-nome-wrap', precisaPac && !form.paciente.value.trim());
+  const tratOk = marca('#c-trat', !valor('trat'));
+  const ed = erroDia(); const diaOk = marca('#c-dia', !!ed, ed);
+  const turnoEl = $('#e-turno'); const turnoOk = !!valor('turno'); turnoEl.style.display = turnoOk ? 'none' : 'block';
+  const ok = nomeOk && telOk && pacOk && tratOk && diaOk && turnoOk;
+  if (!ok) { const first = form.querySelector('.invalido input, .invalido textarea') || (!tratOk && form.trat[0]) || (!turnoOk && form.turno[0]); first && first.focus(); }
+  return ok;
+}
+
+form.addEventListener('change', e => {
+  if (e.target.name === 'para') {
+    const v = valor('para');
+    $('#outro-nome-wrap').hidden = v === 'mim';
+    $('#outro-nome-wrap label').textContent = v === 'filho' ? 'Nome do seu filho ou filha (opcional)' : 'Nome de quem vai ser atendido';
+  }
+  if (e.target.name === 'dia') { turnos(); const ed = erroDia(); $('#c-dia').classList.toggle('invalido', !!ed); $('#e-dia').textContent = ed; }
+  if (e.target.name === 'turno') $('#e-turno').style.display = 'none';
+  if (e.target.name === 'trat') $('#c-trat').classList.remove('invalido');
+  resumo();
+});
+form.addEventListener('input', resumo);
+form.addEventListener('submit', e => e.preventDefault());
+$('#enviar').addEventListener('click', e => {
+  resumo();
+  if (!validar()) { e.preventDefault(); return; }
+  $('#ok').classList.add('show');
+});
+$('#e-turno').style.display = 'none';
+resumo();
+}
+</script>
+</body>
+</html>

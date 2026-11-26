@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prontuário odontológico | Sá+ Odontologia</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#515151">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prontuario.css">
+<style>
+.wrap{max-width:1080px}
+.ferramentas{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.ferramentas .btn{min-height:46px;font-size:.93rem;padding:0 18px}
+.import-ok{margin-top:12px;font-size:.92rem;color:var(--soft)}
+details.anam{margin-top:44px;border-top:1px solid var(--line);padding-top:24px}
+details.anam>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.anam>summary::-webkit-details-marker{display:none}
+details.anam>summary h2{display:flex;gap:14px;align-items:baseline;font-size:1.45rem}
+details.anam>summary .estado{font-size:.88rem;color:var(--soft)}
+details.anam>summary::after{content:"Abrir";font-size:.88rem;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+details.anam[open]>summary::after{content:"Fechar"}
+details.anam .bloco{margin-top:28px}
+details.anam .bloco h2{font-size:1.15rem}
+
+/* odontograma */
+.odo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 14px;overflow-x:auto}
+.arcada{display:grid;grid-template-columns:repeat(16,minmax(34px,1fr));gap:4px;min-width:600px}
+.arcada.dec{grid-template-columns:repeat(10,minmax(34px,1fr));max-width:440px;margin:0 auto;min-width:380px}
+.arcada+.arcada{margin-top:6px}
+.sep{height:1px;background:var(--line);margin:12px 0;min-width:600px}
+.dente{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:8px;padding:4px 0;font:500 .78rem/1 var(--font);color:var(--ink);cursor:pointer}
+.dente:hover{background:var(--sand-2)}
+.dente[aria-pressed=true]{background:var(--sand)}
+.dente svg{width:30px;height:36px}
+.arcada.inf .dente{flex-direction:column-reverse}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:.85rem;color:var(--soft)}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda svg{width:16px;height:20px}
+.painel{margin-top:16px;padding:18px;border-radius:12px;background:var(--sand-2)}
+.painel h3{font-size:1.1rem;margin-bottom:12px}
+.painel .grid{margin-top:14px}
+.dec-toggle{margin:12px 0 0;font-size:.92rem;display:flex;align-items:center;gap:8px}
+.dec-toggle input{width:20px;height:20px}
+
+/* plano / custos / ficha */
+.opcoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opcao{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;display:grid;gap:10px}
+.opcao h3{font-size:1.05rem}
+.opcao label{font-size:.85rem;color:var(--soft);display:block;margin-bottom:4px}
+.opcao textarea{min-height:64px}
+table.ed{width:100%;border-collapse:collapse}
+table.ed th{text-align:left;font-weight:500;font-size:.85rem;color:var(--soft);padding:0 8px 8px 0}
+table.ed td{padding:4px 8px 4px 0;vertical-align:top}
+table.ed td.v{width:150px}
+table.ed td.x{width:44px}
+.rm{width:40px;height:44px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--soft);font-size:1.2rem}
+.rm:hover{border-color:var(--ink);color:var(--ink)}
+.total{display:flex;justify-content:flex-end;gap:16px;font-size:1.1rem;padding:12px 0;border-top:1px solid var(--line);margin-top:8px}
+.add{margin-top:10px}
+
+/* documento */
+#doc-view{background:#e9e4de;min-height:100vh;padding:24px 12px 80px}
+.doc-bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:12px;background:rgba(233,228,222,.95);margin:-24px -12px 24px}
+.doc-bar p{font-size:.88rem;color:var(--soft);width:100%;text-align:center}
+.folha{background:#fff;max-width:210mm;margin:0 auto 24px;padding:16mm 15mm;box-shadow:0 2px 20px rgba(0,0,0,.08);color:#3d3d3d;font-size:10pt;line-height:1.45}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:12px;border-bottom:2px solid #515151;margin-bottom:14px}
+.dh-marca{display:flex;align-items:center;gap:10px}
+.dh-marca img{width:46px;height:46px}
+.dh-marca b{display:block;font-size:15pt;letter-spacing:-.01em}
+.dh-marca small{font-size:7pt;letter-spacing:.22em}
+.dh-end{text-align:right;font-size:8pt;color:#6a6a6a;max-width:62%}
+.dtitulo{font-size:17pt;letter-spacing:-.02em;margin:4px 0 10px}
+.dmeta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;background:#F4EEE6;border-radius:6px;padding:8px 12px;font-size:8.5pt;margin-bottom:6px}
+.dmeta span{display:block;color:#7a7a7a;font-size:7pt;text-transform:uppercase;letter-spacing:.06em}
+.folha h2{font-size:12pt;margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid #d8cfc4;break-after:avoid}
+.folha h3{font-size:10pt;margin:12px 0 4px;color:#515151;break-after:avoid}
+table.dt{width:100%;border-collapse:collapse;font-size:9pt}
+table.dt th,table.dt td{text-align:left;vertical-align:top;padding:3px 6px 3px 0;border-bottom:1px solid #efe9e2}
+table.dt th{font-weight:400;color:#6a6a6a;width:42%}
+table.dt tr{break-inside:avoid}
+.vz{color:#b5aca2}
+.dgrade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 10px;padding:2px 0}
+.dgrade b{display:inline-block;min-width:26px;font-weight:600}
+.dgrade b.sim{color:#a2432f}
+.decl{margin-top:10px;font-size:8.5pt;color:#555;text-align:justify}
+.ass{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px;font-size:8pt;text-align:center;break-inside:avoid}
+.ass div{border-top:1px solid #515151;padding-top:4px}
+.local{margin-top:14px;font-size:9pt}
+.quebra{break-before:page}
+.dodo{border:1px solid #e2d9cf;border-radius:6px;padding:8px;margin:6px 0 4px}
+.dodo .arcada{min-width:0;gap:1px}
+.dodo .dente{cursor:default;padding:0;font-size:6.5pt}
+.dodo .dente svg{width:20px;height:24px}
+.dodo .sep{min-width:0;margin:6px 0}
+.dodo .arcada.dec{max-width:62%;min-width:0}
+.dop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:8.5pt}
+.dop div{border:1px solid #e2d9cf;border-radius:6px;padding:6px 8px}
+.dop div.esc{border-color:#515151;background:#F4EEE6}
+table.dc td.r,table.dc th.r{text-align:right}
+table.dc .tot td{font-weight:600;border-top:1.5px solid #515151}
+table.dficha td,table.dficha th{border:1px solid #d8cfc4;padding:5px 6px;font-size:8.5pt}
+table.dficha th{background:#F4EEE6;color:#515151;font-weight:600;width:auto}
+table.dficha td{height:26px}
+.drodape{display:none}
+table.dficha{table-layout:fixed}
+table.dficha th:nth-child(2){width:auto}
+.dh-id{display:block;margin-top:4px;color:#3d3d3d;font-weight:500}
+
+@media (max-width:760px){
+  .opcoes{grid-template-columns:1fr}
+  .folha{padding:8mm 6mm;font-size:9pt}
+  .dmeta{grid-template-columns:1fr 1fr}
+  .dh{flex-direction:column}.dh-end{text-align:left;max-width:none}
+}
+@media print{
+  @page{size:A4;margin:14mm 13mm 16mm}
+  body{background:#fff}
+  #app,.doc-bar,header.top{display:none!important}
+  #doc-view{display:block!important;background:#fff;padding:0;min-height:0}
+  .folha{box-shadow:none;margin:0;padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="nav">
+    <a class="brand" href="index.html" aria-label="Sá+ Odontologia, página inicial"><img src="img/monograma-claro.png" alt="" width="42" height="42"><span>Sá+<small>ODONTOLOGIA</small></span></a>
+    <span class="nav-tag">Prontuário · uso interno da equipe</span>
+  </div>
+</header>
+
+<div id="app">
+<main class="wrap">
+  <div class="intro">
+    <h1>Prontuário odontológico</h1>
+    <p>Importe a ficha que o paciente enviou pelo WhatsApp, complete o exame, o odontograma e o plano de tratamento e gere o documento em PDF para assinatura.</p>
+    <div class="ferramentas">
+      <label class="btn"><input type="file" id="arquivo" accept=".json,application/json" hidden>Importar ficha do paciente</label>
+      <button type="button" class="btn claro" id="ultima">Usar última ficha deste navegador</button>
+      <button type="button" class="btn claro" id="exemplo">Preencher com exemplo</button>
+      <button type="button" class="btn claro" id="limpar">Novo prontuário</button>
+    </div>
+    <p class="import-ok" id="import-msg" role="status">Nada fica salvo: ao fechar a página, os dados são apagados. O registro oficial é o PDF assinado.</p>
+  </div>
+
+  <form id="form" novalidate>
+    <section class="bloco">
+      <h2><span class="num">A</span>Atendimento</h2>
+      <div class="grid">
+        <div class="campo"><label for="p-prof">Cirurgião(ã)-dentista</label>
+          <select id="p-prof" name="prof"><option>Dra. Beatriz Sá</option><option>Dr. Yago Sá</option></select></div>
+        <div class="campo"><label for="p-cro">CRO-PE nº</label><input type="text" id="p-cro" name="cro" placeholder="Confirmar com a clínica"></div>
+        <div class="campo"><label for="p-num">Prontuário nº</label><input type="text" id="p-num" name="num"></div>
+        <div class="campo"><label for="p-data">Data do atendimento</label><input type="date" id="p-data" name="data"></div>
+      </div>
+    </section>
+
+    <details class="anam" id="anam">
+      <summary><h2><span class="num">B</span>Anamnese do paciente</h2><span class="estado" id="anam-estado">Ainda não importada</span></summary>
+      <div id="campos"></div>
+    </details>
+
+    <section class="bloco">
+      <h2><span class="num">C</span>Exame físico</h2>
+      <div class="grid">
+        <div class="campo largo"><label for="e-geral">Geral</label><textarea id="e-geral" name="ex_geral" rows="2"></textarea></div>
+        <div class="campo largo"><label for="e-extra">Extraoral</label><textarea id="e-extra" name="ex_extra" rows="2"></textarea></div>
+        <fieldset class="campo largo"><legend>Dentição</legend><div class="chips">
+          <label class="chip"><input type="radio" name="ex_denticao" value="Decídua incompleta"><span>Decídua incompleta</span></label>
+          <label class="chip"><input type="radio" name="ex_denticao" value="Decídua completa"><span>Decídua completa</span></label>
+          <label class="chip"><input type="radio" name="ex_denticao" value="Mista"><span>Mista</span></label>
+          <label class="chip"><input type="radio" name="ex_denticao" value="Permanente"><span>Permanente</span></label>
+        </div></fieldset>
+        <div class="campo largo" id="intra"></div>
+        <div class="campo largo"><label for="e-obs">Observações intraorais</label><textarea id="e-obs" name="ex_obs" rows="2"></textarea></div>
+        <div class="campo largo"><label for="e-outras">Outras informações clínicas (ortodontia, cirurgia, outras)</label><textarea id="e-outras" name="ex_outras" rows="2"></textarea></div>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <h2><span class="num">D</span>Odontograma</h2>
+      <p style="color:var(--soft);margin:-8px 0 16px;font-size:.95rem">Toque em um dente para marcar o estado atual e o plano para ele.</p>
+      <div class="odo" id="odo"></div>
+      <label class="dec-toggle"><input type="checkbox" id="mostrar-dec"> Mostrar dentes decíduos (de leite)</label>
+      <div class="legenda" id="legenda"></div>
+      <div class="painel" id="painel" hidden></div>
+    </section>
+
+    <section class="bloco">
+      <h2><span class="num">E</span>Plano de tratamento e consentimento</h2>
+      <div class="opcoes" id="opcoes"></div>
+      <fieldset class="campo" style="margin-top:16px"><legend>Opção escolhida pelo paciente</legend><div class="chips">
+        <label class="chip"><input type="radio" name="op_escolha" value="1"><span>Opção 1</span></label>
+        <label class="chip"><input type="radio" name="op_escolha" value="2"><span>Opção 2</span></label>
+        <label class="chip"><input type="radio" name="op_escolha" value="3"><span>Opção 3</span></label>
+      </div></fieldset>
+    </section>
+
+    <section class="bloco">
+      <h2><span class="num">F</span>Planejamento de custos</h2>
+      <table class="ed"><thead><tr><th>Procedimento</th><th>Valor (R$)</th><th></th></tr></thead><tbody id="custos"></tbody></table>
+      <button type="button" class="btn claro add" id="add-custo">+ Adicionar procedimento</button>
+      <div class="total"><span>Total</span><b id="total">R$ 0,00</b></div>
+      <div class="campo"><label for="c-pag">Forma de pagamento</label><input type="text" id="c-pag" name="pagamento" placeholder="Ex.: entrada + 5x no cartão"></div>
+    </section>
+
+    <section class="bloco">
+      <h2><span class="num">G</span>Ficha clínica</h2>
+      <table class="ed"><thead><tr><th style="width:150px">Data</th><th>Evolução e intercorrências</th><th></th></tr></thead><tbody id="ficha"></tbody></table>
+      <button type="button" class="btn claro add" id="add-ficha">+ Adicionar registro</button>
+    </section>
+  </form>
+</main>
+
+<div class="barra">
+  <div class="barra-in">
+    <span class="progresso" id="resumo-barra">Preencha e gere o documento para assinatura.</span>
+    <button type="button" class="btn" id="gerar">Gerar documento</button>
+  </div>
+</div>
+</div>
+
+<div id="doc-view" hidden>
+  <div class="doc-bar">
+    <button type="button" class="btn claro" id="voltar">← Voltar a editar</button>
+    <button type="button" class="btn" id="pdf">Baixar PDF</button>
+    <p id="pdf-msg">Na janela que abrir, escolha "Salvar como PDF".</p>
+  </div>
+  <div id="doc"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="prontuario-campos.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const E = PRONT.esc;
+const form = $('#form');
+PRONT.render($('#campos'));
+PRONT.mascaras(form);
+$('#p-data').value = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+
+/* ---------- exame intraoral ---------- */
+const INTRA = ['Lábios', 'Língua', 'Palato', 'Gengiva', 'Mucosa'];
+$('#intra').innerHTML = `<p style="font-weight:500;margin-bottom:8px">Intraoral</p>` + INTRA.map(t => {
+  const k = 'ex_' + t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  return `<div class="grade-item"><span>${t}</span><div class="chips mini"><label class="chip"><input type="radio" name="${k}" value="Normal"><span>Normal</span></label><label class="chip"><input type="radio" name="${k}" value="Alterado"><span>Alterado</span></label></div></div><div class="det" data-de="${k}" hidden style="margin:6px 0 8px"><input type="text" name="${k}_obs" aria-label="${t}: descreva a alteração" placeholder="Descreva a alteração"></div>`;
+}).join('');
+
+/* ---------- odontograma ---------- */
+const ESTADOS = [
+  ['higido', 'Hígido'], ['carie', 'Cárie'], ['restaurado', 'Restaurado'], ['canal', 'Tratamento de canal'],
+  ['coroa', 'Coroa / prótese'], ['implante', 'Implante'], ['extracao', 'Extração indicada'], ['ausente', 'Ausente']
+];
+const PERM = [[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38]];
+const DEC = [[55,54,53,52,51,61,62,63,64,65],[85,84,83,82,81,71,72,73,74,75]];
+let dentes = {}, sel = null;
+
+function svgDente(st) {
+  const fill = st === 'restaurado' ? '#515151' : st === 'coroa' ? '#E6D8C5' : '#fff';
+  let marca = '';
+  if (st === 'carie') marca = '<circle cx="15" cy="13" r="4.2" fill="#a2432f"/>';
+  if (st === 'canal') marca = '<path d="M15 6v26" stroke="#a2432f" stroke-width="2.2"/>';
+  if (st === 'coroa') marca = '<circle cx="15" cy="13" r="9" fill="none" stroke="#515151" stroke-width="1.6"/>';
+  if (st === 'implante') marca = '<path d="M11 20h8M11.5 24h7M12 28h6M15 16v16" stroke="#515151" stroke-width="1.6"/>';
+  if (st === 'extracao') marca = '<path d="M5 30 25 4" stroke="#a2432f" stroke-width="2.2"/>';
+  if (st === 'ausente') marca = '<path d="M5 5l20 26M25 5 5 31" stroke="#515151" stroke-width="2.2"/>';
+  const op = st === 'ausente' ? ' opacity=".35"' : '';
+  return `<svg viewBox="0 0 30 36" aria-hidden="true"><path${op} d="M6 4c3-2 6-1 9 0 3-1 6-2 9 0 3 3 2 9 0 13l-2 15c-.5 2-2.5 2-3 0l-2-9h-4l-2 9c-.5 2-2.5 2-3 0L6 17C4 13 3 7 6 4Z" fill="${fill}" stroke="#515151" stroke-width="1.3"/>${marca}</svg>`;
+}
+function arcadaHTML(nums, cls, inter) {
+  return `<div class="arcada ${cls}">${nums.map(n => { const st = (dentes[n] || {}).estado || ''; return inter
+    ? `<button type="button" class="dente" data-n="${n}" aria-pressed="${sel === n}" aria-label="Dente ${n}${st ? ': ' + ESTADOS.find(e => e[0] === st)[1] : ''}">${svgDente(st)}<span>${n}</span></button>`
+    : `<div class="dente">${svgDente(st)}<span>${n}</span></div>`; }).join('')}</div>`;
+}
+function odoHTML(inter, dec) {
+  let h = arcadaHTML(PERM[0], 'sup', inter) + '<div class="sep"></div>' + arcadaHTML(PERM[1], 'inf', inter);
+  if (dec) h += '<div class="sep"></div>' + arcadaHTML(DEC[0], 'dec sup', inter) + arcadaHTML(DEC[1], 'dec inf', inter);
+  return h;
+}
+const mostraDec = () => $('#mostrar-dec').checked;
+function desenhaOdo() { $('#odo').innerHTML = odoHTML(true, mostraDec()); }
+$('#legenda').innerHTML = ESTADOS.map(([k, t]) => `<span>${svgDente(k === 'higido' ? '' : k)}${t}</span>`).join('');
+$('#mostrar-dec').addEventListener('change', desenhaOdo);
+
+function abrePainel(n) {
+  sel = n; desenhaOdo();
+  const d = dentes[n] || {};
+  const p = $('#painel'); p.hidden = false;
+  p.innerHTML = `<h3>Dente ${n}</h3><div class="chips" role="radiogroup" aria-label="Estado atual do dente ${n}">${ESTADOS.map(([k, t]) => `<label class="chip"><input type="radio" name="dente_estado" value="${k}"${d.estado === k ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>
+  <div class="grid"><div class="campo"><label for="d-obs">Observação (estado atual)</label><input type="text" id="d-obs" value="${E(d.obs || '')}"></div>
+  <div class="campo"><label for="d-plano">Plano para este dente</label><input type="text" id="d-plano" value="${E(d.plano || '')}"></div></div>
+  <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button type="button" class="btn" id="d-ok">Pronto</button><button type="button" class="btn claro" id="d-limpar">Limpar dente</button></div>`;
+  const salva = () => {
+    const st = (p.querySelector('[name=dente_estado]:checked') || {}).value || '';
+    const obs = $('#d-obs').value.trim(), plano = $('#d-plano').value.trim();
+    if (st || obs || plano) dentes[n] = { estado: st, obs, plano }; else delete dentes[n];
+    desenhaOdo();
+  };
+  p.oninput = p.onchange = salva;
+  $('#d-ok').onclick = () => { salva(); sel = null; p.hidden = true; desenhaOdo(); const b = document.querySelector(`.dente[data-n="${n}"]`); b && b.focus(); };
+  $('#d-limpar').onclick = () => { delete dentes[n]; abrePainel(n); };
+}
+$('#odo').addEventListener('click', e => { const b = e.target.closest('.dente'); if (b) abrePainel(+b.dataset.n); });
+
+/* ---------- plano ---------- */
+$('#opcoes').innerHTML = [1, 2, 3].map(i => `<div class="opcao"><h3>Opção ${i}</h3>
+  ${[['desc', 'Tratamento'], ['prop', 'Propósitos'], ['risco', 'Riscos'], ['custo', 'Custos']].map(([k, t]) => `<div><label for="o${i}-${k}">${t}</label><textarea id="o${i}-${k}" name="op${i}_${k}" rows="2"></textarea></div>`).join('')}</div>`).join('');
+
+/* ---------- custos e ficha ---------- */
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const num = s => { const n = parseFloat(String(s).replace(/\./g, '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+function linhaCusto(p = '', v = '') {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input type="text" class="c-proc" aria-label="Procedimento" value="${E(p)}"></td><td class="v"><input type="text" class="c-val" inputmode="decimal" aria-label="Valor em reais" placeholder="0,00" value="${E(v)}"></td><td class="x"><button type="button" class="rm" aria-label="Remover procedimento">×</button></td>`;
+  $('#custos').appendChild(tr);
+}
+function linhaFicha(d = '', t = '') {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input type="date" class="f-data" aria-label="Data" value="${E(d)}"></td><td><textarea class="f-txt" rows="2" aria-label="Evolução e intercorrências">${E(t)}</textarea></td><td class="x"><button type="button" class="rm" aria-label="Remover registro">×</button></td>`;
+  $('#ficha').appendChild(tr);
+}
+const total = () => { const t = [...document.querySelectorAll('.c-val')].reduce((s, i) => s + num(i.value), 0); $('#total').textContent = brl(t); return t; };
+$('#add-custo').onclick = () => linhaCusto();
+$('#add-ficha').onclick = () => linhaFicha();
+document.addEventListener('click', e => { if (e.target.classList.contains('rm')) { e.target.closest('tr').remove(); total(); } });
+document.addEventListener('input', e => { if (e.target.classList.contains('c-val')) total(); });
+
+/* ---------- atualização de visibilidade ---------- */
+function atualiza() {
+  const info = PRONT.atualizar(form);
+  if (info.menor && !$('#mostrar-dec').checked) { $('#mostrar-dec').checked = true; desenhaOdo(); }
+  form.querySelectorAll('[data-de]').forEach(d => { d.hidden = (form.querySelector(`[name=${d.dataset.de}]:checked`) || {}).value !== 'Alterado'; });
+  const nome = form.elements.nome.value.trim();
+  $('#anam-estado').textContent = nome ? `${nome}${info.idade !== null ? ` · ${info.idade} anos` : ''}${info.menor ? ' · menor de idade' : ''}` : 'Ainda não importada';
+  return info;
+}
+form.addEventListener('change', atualiza);
+
+/* ---------- importar ---------- */
+function importar(texto, origem) {
+  try {
+    const p = JSON.parse(texto);
+    if (p.tipo !== 'sa-anamnese' || !p.dados) throw new Error('formato');
+    PRONT.preencher(form, p.dados);
+    atualiza();
+    $('#import-msg').textContent = `Ficha de ${p.dados.nome || 'paciente'} importada (${origem}, enviada em ${new Date(p.enviado_em).toLocaleDateString('pt-BR')}). Confira a anamnese abaixo.`;
+    $('#anam').open = true;
+  } catch (e) { $('#import-msg').textContent = 'Este arquivo não é uma ficha de saúde da Sá+. Peça ao paciente para reenviar.'; }
+}
+$('#arquivo').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => importar(t, 'arquivo')); e.target.value = ''; });
+$('#ultima').onclick = () => { let t = null; try { t = localStorage.getItem('sa-anamnese-demo'); } catch (e) {} if (t) importar(t, 'deste navegador'); else $('#import-msg').textContent = 'Nenhuma ficha foi preenchida neste navegador ainda. Abra a página da ficha de saúde e conclua uma.'; };
+
+function limpar() {
+  form.reset(); dentes = {}; sel = null; $('#painel').hidden = true;
+  $('#custos').innerHTML = ''; $('#ficha').innerHTML = ''; linhaCusto(); linhaFicha();
+  $('#p-data').value = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  $('#mostrar-dec').checked = false; desenhaOdo(); total(); atualiza();
+  $('#import-msg').textContent = 'Prontuário limpo.';
+}
+$('#limpar').onclick = limpar;
+
+/* ---------- exemplo para apresentação (dados fictícios) ---------- */
+$('#exemplo').onclick = () => {
+  limpar();
+  const hoje = $('#p-data').value;
+  PRONT.preencher(form, {
+    prof: 'Dra. Beatriz Sá', num: '2026-0148', nome: 'Mariana Albuquerque (exemplo)', nascimento: '1992-03-14', sexo: 'Feminino',
+    nacionalidade: 'Brasileira', naturalidade: 'Recife – PE', estado_civil: 'Casado(a)', profissao: 'Professora', telefone: '(81) 98888-7777',
+    endereco: 'Rua de exemplo, 100 – Janga, Paulista – PE', indicado: 'Instagram', queixa: 'Sensibilidade ao tomar gelado há 3 meses e vontade de clarear os dentes.',
+    trat_medico: 'Não', alergia: 'Sim', alergia_qual: 'Dipirona', medicamento: 'Não', antibiotico: 'Sim', antibiotico_qual: 'Amoxicilina, infecção de garganta em 2024',
+    antiinflamatorio: 'Sim', analgesico: 'Sim', analgesico_qual: 'Paracetamol', doenca: 'Não', cirurgia: 'Não', transfusao: 'Não', gestante: 'Não', fuma: 'Não',
+    'doencas.rinite': 'Sim', 'doencas.cardiopatia': 'Não', 'doencas.diabetes': 'Não', 'doencas.asma': 'Não', 'doencas.hepatite': 'Não', 'doencas.sangramento': 'Não',
+    pressao: 'Normal', primeira_visita: 'Não', ultimo_odonto: '08/2024', abandonou: 'Não', anestesia: 'Sim', regular: 'Sim', regular_freq: 'A cada ano',
+    escova_freq: '2 vezes', creme: 'Colgate Total 12', fio: 'Sim', bochecho: 'Não', lingua: 'Sim', habitos: ['range'],
+    ex_geral: 'Paciente em bom estado geral, consciente e colaborativa.', ex_extra: 'Sem alterações.', ex_denticao: 'Permanente',
+    ex_labios: 'Normal', ex_lingua: 'Normal', ex_palato: 'Normal', ex_gengiva: 'Alterado', ex_gengiva_obs: 'Leve inflamação na região dos incisivos inferiores', ex_mucosa: 'Normal',
+    ex_obs: 'Desgaste incisal compatível com bruxismo.', op1_desc: 'Limpeza + clareamento supervisionado (consultório + caseiro)', op1_prop: 'Controlar inflamação gengival e clarear os dentes',
+    op1_risco: 'Sensibilidade temporária durante o clareamento', op1_custo: 'R$ 1.250,00', op2_desc: 'Limpeza + clareamento caseiro', op2_prop: 'Clarear com custo menor', op2_risco: 'Resultado mais lento', op2_custo: 'R$ 850,00',
+    op_escolha: '1', pagamento: 'Entrada de R$ 250,00 + 4x de R$ 250,00 no cartão'
+  });
+  dentes = { 16: { estado: 'restaurado', obs: 'Resina oclusal' }, 26: { estado: 'carie', obs: 'Cárie oclusal', plano: 'Restauração em resina' }, 36: { estado: 'canal', obs: 'Canal tratado em 2021' }, 46: { estado: 'coroa' }, 18: { estado: 'ausente' }, 38: { estado: 'extracao', plano: 'Extração do siso incluso' } };
+  $('#custos').innerHTML = ''; [['Limpeza e profilaxia', '200,00'], ['Clareamento supervisionado (consultório + caseiro)', '900,00'], ['Restauração em resina – dente 26', '150,00']].forEach(r => linhaCusto(...r));
+  $('#ficha').innerHTML = ''; linhaFicha(hoje, 'Avaliação inicial, anamnese conferida com a paciente. Profilaxia realizada. Moldagem para moldeira de clareamento.');
+  desenhaOdo(); total(); atualiza();
+  $('#import-msg').textContent = 'Exemplo preenchido com dados fictícios, só para apresentação.';
+};
+
+/* ---------- documento ---------- */
+function montaDoc() {
+  const info = atualiza();
+  const d = PRONT.ler(form);
+  const SA = window.SA;
+  const dt = s => { if (!s) return '—'; const [y, m, dd] = s.split('-'); return `${dd}/${m}/${y}`; };
+  const v = x => x ? E(x) : '<span class="vz">—</span>';
+  const prof = d.prof || '', cro = d.cro ? `CRO-PE ${d.cro}` : 'CRO-PE ________';
+  const nome = d.nome || '';
+  const cab = `<div class="dh"><div class="dh-marca"><img src="img/monograma-escuro.png" alt=""><div><b>Sá+ Odontologia</b><small>ODONTOLOGIA</small></div></div><div class="dh-end">${E(SA.loja)} · ${E(SA.endereco)}<br>${E(SA.telefone)} · ${E(SA.instagram.usuario)}<span class="dh-id">Paciente: ${E(nome) || '—'} · Prontuário ${E(d.num || '—')}</span></div></div>`;
+  const meta = `<div class="dmeta"><div><span>Prontuário nº</span>${v(d.num)}</div><div><span>Data</span>${dt(d.data)}</div><div><span>Profissional</span>${v(prof)}</div><div><span>Registro</span>${E(cro)}</div></div>`;
+  const rod = `<div class="drodape">Sá+ Odontologia · Prontuário ${E(d.num || '')} · ${E(nome)} · Documento confidencial</div>`;
+  const signo = info.menor ? 'Responsável legal' : 'Paciente';
+  const nomeAss = info.menor ? (d.resp_nome || '') : nome;
+  const assin = `<div class="ass"><div>${E(nomeAss) || '&nbsp;'}<br>${signo}${info.menor ? '' : ' ou responsável legal'}</div><div>${E(prof)}<br>Cirurgião(ã)-dentista · ${E(cro)}</div></div>`;
+  const local = `<p class="local">Paulista – PE, ${d.data ? new Date(d.data + 'T12:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) : '____ de ____________ de ______'}.</p>`;
+
+  // intraoral
+  const intra = INTRA.map(t => { const k = 'ex_' + t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); return `<tr><th>${t}</th><td>${v(d[k])}${d[k] === 'Alterado' && d[k + '_obs'] ? ' — ' + E(d[k + '_obs']) : ''}</td></tr>`; }).join('');
+  const listaDentes = Object.keys(dentes).map(Number).sort((a, b) => a - b).map(n => { const x = dentes[n]; const est = x.estado ? ESTADOS.find(e => e[0] === x.estado)[1] : '—'; return `<tr><td>${n}</td><td>${E(est)}${x.obs ? ' — ' + E(x.obs) : ''}</td><td>${v(x.plano)}</td></tr>`; }).join('');
+  const temDec = mostraDec() || Object.keys(dentes).some(n => +n >= 51);
+  const ops = [1, 2, 3].filter(i => d[`op${i}_desc`]).map(i => `<div class="${d.op_escolha == i ? 'esc' : ''}"><b>Opção ${i}${d.op_escolha == i ? ' · escolhida' : ''}</b><br>${E(d[`op${i}_desc`])}<br><small><b>Propósitos:</b> ${v(d[`op${i}_prop`])}<br><b>Riscos:</b> ${v(d[`op${i}_risco`])}<br><b>Custos:</b> ${v(d[`op${i}_custo`])}</small></div>`).join('') || '<div>Nenhuma opção registrada.</div>';
+  const custos = [...document.querySelectorAll('#custos tr')].map(tr => [tr.querySelector('.c-proc').value.trim(), num(tr.querySelector('.c-val').value)]).filter(r => r[0] || r[1]);
+  const ficha = [...document.querySelectorAll('#ficha tr')].map(tr => [tr.querySelector('.f-data').value, tr.querySelector('.f-txt').value.trim()]).filter(r => r[0] || r[1]);
+  const vazias = Math.max(8 - ficha.length, 4);
+
+  $('#doc').innerHTML = `
+  <article class="folha">${cab}<h1 class="dtitulo">Prontuário odontológico</h1>${meta}
+    ${PRONT.docAnamnese(d, info.menor)}
+    <p class="decl">Eu, ${E(nomeAss) || '______________________________'}, ${info.menor ? 'responsável legal pelo(a) paciente ' + E(nome) + ', ' : ''}declaro para todos os fins que prestei informações corretas sobre o estado de saúde ${info.menor ? 'do(a) menor' : 'próprio'}, sem nada omitir no questionário acima. Autorizo e concordo com o plano de tratamento proposto e com as normas apresentadas pelo profissional, e autorizo o uso destes dados exclusivamente para o meu atendimento, conforme a LGPD.</p>
+    ${local}<div class="ass"><div>${E(nomeAss) || '&nbsp;'}<br>Assinatura do ${signo.toLowerCase()}</div><div style="visibility:hidden">.</div></div>
+  </article>
+  <article class="folha quebra">${cab}
+    <h2>Exame físico</h2><table class="dt"><tr><th>Geral</th><td>${v(d.ex_geral)}</td></tr><tr><th>Extraoral</th><td>${v(d.ex_extra)}</td></tr><tr><th>Dentição</th><td>${v(d.ex_denticao)}</td></tr>${intra}<tr><th>Observações intraorais</th><td>${v(d.ex_obs)}</td></tr><tr><th>Outras informações clínicas</th><td>${v(d.ex_outras)}</td></tr></table>
+    <h2>Odontograma</h2><div class="dodo">${odoHTML(false, temDec)}</div>
+    <div class="legenda" style="font-size:7.5pt;margin:4px 0 8px">${$('#legenda').innerHTML}</div>
+    <table class="dt"><tr><th style="width:12%">Dente</th><th style="width:44%">Estado atual</th><th>Plano de tratamento proposto</th></tr>${listaDentes || '<tr><td colspan="3"><span class="vz">Nenhum dente marcado.</span></td></tr>'}</table>
+  </article>
+  <article class="folha quebra">${cab}
+    <h2>Plano de tratamento · consentimento esclarecido</h2>
+    <table class="dt"><tr><th>Paciente</th><td>${v(nome)}</td></tr><tr><th>Cirurgião(ã)-dentista</th><td>${E(prof)} · ${E(cro)}</td></tr></table>
+    <div class="dop" style="margin-top:10px">${ops}</div>
+    <p class="decl">Declaro que o(a) cirurgião(ã)-dentista ${E(prof)} esclareceu-me adequadamente os propósitos, riscos, custos e alternativas de tratamento, bem como que o sucesso do tratamento dependerá da resposta biológica do meu organismo à técnica empregada e de minha colaboração, atendimento às prescrições, encaminhamentos e demais solicitações do profissional.</p>
+    <p class="decl">Declaro, ainda, estar ciente de que eventuais ausências às consultas e o não atendimento das orientações profissionais prejudicarão o resultado pretendido, uma vez que a Odontologia não é uma ciência exata, sofrendo limitações. Estou ciente de que, no curso do tratamento, dependendo da resposta biológica, poderá haver necessidade de alteração do plano, da técnica empregada e da previsão orçamentária.</p>
+    <p class="decl">Por fim, aceito e autorizo a execução do tratamento — opção ${d.op_escolha ? E(d.op_escolha) : '____'}, comprometendo-me a cumprir as orientações do profissional e arcando com os custos estipulados no orçamento apresentado.</p>
+    ${local}${assin}
+    <h2 style="margin-top:26px">Planejamento de custos</h2>
+    <table class="dt dc"><tr><th style="width:auto">Procedimento</th><th class="r" style="width:24%">Valor</th></tr>${custos.map(([p, val]) => `<tr><td>${v(p)}</td><td class="r">${brl(val)}</td></tr>`).join('') || '<tr><td colspan="2"><span class="vz">Nenhum procedimento.</span></td></tr>'}<tr class="tot"><td>Total</td><td class="r">${brl(custos.reduce((s, r) => s + r[1], 0))}</td></tr></table>
+    <table class="dt" style="margin-top:6px"><tr><th>Forma de pagamento</th><td>${v(d.pagamento)}</td></tr></table>
+    <p class="decl">Declaro aceitar o planejamento de custos proposto, ciente de que o valor dos honorários poderá sofrer alteração caso seja necessário modificar o plano de tratamento inicialmente aprovado, quando novo ajuste formal será estabelecido em relação aos custos e opções de tratamento.</p>
+    ${assin}
+  </article>
+  <article class="folha quebra">${cab}
+    <h2>Ficha clínica</h2>
+    <table class="dt dficha"><tr><th style="width:14%">Data</th><th>Evolução e intercorrências do tratamento</th><th style="width:18%">Assinatura do paciente / responsável</th><th style="width:20%">Cirurgião(ã)-dentista (carimbo e assinatura)</th></tr>
+    ${ficha.map(([dd, t]) => `<tr><td>${dt(dd)}</td><td>${v(t)}</td><td></td><td></td></tr>`).join('')}${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(vazias)}</table>
+  </article>${rod}`;
+}
+
+$('#gerar').onclick = () => {
+  const falta = [];
+  if (!form.elements.nome.value.trim()) falta.push('nome do paciente (importe a ficha ou preencha a anamnese)');
+  if (falta.length) { $('#resumo-barra').textContent = 'Falta: ' + falta.join(', ') + '.'; $('#anam').open = true; form.elements.nome.focus(); return; }
+  montaDoc();
+  $('#app').hidden = true; $('#doc-view').hidden = false; window.scrollTo(0, 0);
+  document.title = `Prontuário ${form.elements.num.value || ''} – ${form.elements.nome.value} | Sá+`;
+};
+$('#voltar').onclick = () => { $('#doc-view').hidden = true; $('#app').hidden = false; document.title = 'Prontuário odontológico | Sá+ Odontologia'; };
+$('#pdf').onclick = () => {
+  try { window.print(); }
+  catch (e) { $('#pdf-msg').textContent = 'Esta prévia não permite imprimir. No site publicado ou abrindo o arquivo no computador, o botão gera o PDF.'; }
+};
+
+linhaCusto(); linhaFicha(); desenhaOdo(); atualiza();
+}
+</script>
+</body>
+</html>
